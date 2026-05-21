@@ -1,0 +1,4350 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoHouse – Rumah dari Limbah Plastik | Portfolio Mirza</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- ✅ FIREBASE SDKs (Realtime Database) -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+      import {
+        getAuth,
+        createUserWithEmailAndPassword,
+        signInWithEmailAndPassword,
+        signOut,
+        onAuthStateChanged,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+      import {
+        getDatabase,
+        ref,
+        set,
+        get,
+        onValue,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyA3TZXil7xN3YVek9tHnxXjRQQzsEfnB_M",
+        authDomain: "echohouse-5e9d4.firebaseapp.com",
+        projectId: "echohouse-5e9d4",
+        storageBucket: "echohouse-5e9d4.firebasestorage.app",
+        messagingSenderId: "456230105483",
+        appId: "1:456230105483:web:369fc93deca286dadc7f8e",
+        measurementId: "G-WPCMVS1L8M",
+        databaseURL:
+          "https://echohouse-5e9d4-default-rtdb.asia-southeast1.firebasedatabase.app",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getDatabase(app);
+
+      // ── Expose ke window biar bisa dipakai fungsi global ──
+      window._fbAuth = auth;
+      window._fbDb = db;
+      window._fbRef = ref;
+      window._fbSet = set;
+      window._fbGet = get;
+      window._fbCreateUser = createUserWithEmailAndPassword;
+      window._fbSignIn = signInWithEmailAndPassword;
+      window._fbSignOut = signOut;
+      window._fbOnAuth = onAuthStateChanged;
+
+      // ── Monitor auth state ──
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          // Ambil data user dari Realtime DB
+          const snap = await get(ref(db, "users/" + user.uid));
+          if (snap.exists()) {
+            const userData = snap.val();
+            window.currentUser = { ...userData, uid: user.uid };
+            updateUIAfterLogin(userData);
+          }
+        } else {
+          window.currentUser = null;
+          updateUIAfterLogout();
+        }
+      });
+
+      window._firebaseReady = true;
+    </script>
+
+    <style>
+      :root {
+        --eco-dark: #0a1a0f;
+        --eco-mid: #1a3a20;
+        --eco-green: #2d7a3e;
+        --eco-bright: #4caf6e;
+        --eco-lime: #8bc34a;
+        --eco-glow: #a5d6a7;
+        --eco-cream: #f0f4e8;
+        --eco-white: #fafff5;
+        --accent-gold: #c8b560;
+        --text-muted: #6b8a72;
+        --card-bg: rgba(26, 58, 32, 0.5);
+        --glass: rgba(255, 255, 255, 0.04);
+        --bg-main: #0a1a0f;
+        --bg-nav: rgba(10, 26, 15, 0.85);
+        --bg-card: rgba(26, 58, 32, 0.5);
+        --text-main: #f0f4e8;
+        --border-col: rgba(76, 175, 110, 0.15);
+      }
+      body.light-mode {
+        --eco-dark: #f0f7f2;
+        --eco-mid: #d8ede0;
+        --eco-green: #2d7a3e;
+        --eco-bright: #1e6b30;
+        --eco-lime: #4a7c20;
+        --eco-glow: #2d5a1a;
+        --eco-cream: #1a2e1f;
+        --eco-white: #0a1a0f;
+        --text-muted: #4a6e52;
+        --card-bg: rgba(200, 235, 210, 0.7);
+        --bg-main: #f0f7f2;
+        --bg-nav: rgba(240, 247, 242, 0.92);
+        --bg-card: rgba(200, 235, 210, 0.6);
+        --text-main: #0a1a0f;
+        --border-col: rgba(45, 122, 62, 0.2);
+      }
+      body.light-mode {
+        background: #f0f7f2;
+        color: #1a2e1f;
+      }
+      body.light-mode nav {
+        background: rgba(240, 247, 242, 0.92);
+        border-bottom: 1px solid rgba(45, 122, 62, 0.2);
+      }
+      body.light-mode .tagline-bar {
+        background: rgba(45, 122, 62, 0.08);
+        border-top: 1px solid rgba(45, 122, 62, 0.15);
+      }
+      body.light-mode .edu-card,
+      body.light-mode .material-card,
+      body.light-mode .project-card,
+      body.light-mode .stat-card,
+      body.light-mode .contact-form,
+      body.light-mode .contact-item {
+        background: rgba(210, 240, 220, 0.8);
+        border-color: rgba(45, 122, 62, 0.2);
+      }
+      body.light-mode .modal {
+        background: #d8ede0;
+      }
+      body.light-mode footer {
+        background: rgba(200, 235, 210, 0.8);
+      }
+      body.light-mode #three-canvas {
+        background: #c8e8d0;
+      }
+      body.light-mode .dash-sidebar {
+        background: rgba(200, 235, 210, 0.5);
+      }
+      body.light-mode #dashboard-page {
+        background: #f0f7f2;
+      }
+      body.light-mode .dash-header {
+        background: rgba(240, 247, 242, 0.95);
+      }
+      body.light-mode .form-group input,
+      body.light-mode .form-group select,
+      body.light-mode textarea {
+        background: rgba(230, 248, 235, 0.9);
+        color: #0a1a0f;
+        border-color: rgba(45, 122, 62, 0.3);
+      }
+      body.light-mode .dash-form,
+      body.light-mode .dash-card {
+        background: rgba(210, 240, 220, 0.8);
+        border-color: rgba(45, 122, 62, 0.2);
+      }
+      body.light-mode .skills-area {
+        background: rgba(210, 240, 220, 0.4);
+      }
+      body.light-mode .skill-bubble {
+        background: linear-gradient(
+          135deg,
+          rgba(45, 122, 62, 0.3),
+          rgba(76, 175, 110, 0.2)
+        );
+      }
+      body.light-mode ::-webkit-scrollbar-track {
+        background: #f0f7f2;
+      }
+      body.light-mode .hero-bg {
+        background:
+          radial-gradient(
+            ellipse 80% 80% at 60% 50%,
+            rgba(45, 122, 62, 0.15) 0%,
+            transparent 70%
+          ),
+          #f0f7f2;
+      }
+      body.light-mode .project-modal-box {
+        background: #d8ede0;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--eco-dark);
+        color: var(--eco-cream);
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.4;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--eco-dark);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--eco-green);
+        border-radius: 3px;
+      }
+
+      /* ── NAVBAR ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: 1.2rem 3rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(10, 26, 15, 0.85);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(77, 175, 110, 0.15);
+        transition: all 0.3s;
+      }
+      .nav-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: var(--eco-bright);
+        letter-spacing: -0.02em;
+      }
+      .nav-logo span {
+        color: var(--eco-lime);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--eco-glow);
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        letter-spacing: 0.05em;
+        transition: color 0.3s;
+        position: relative;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--eco-lime);
+        transform: scaleX(0);
+        transition: transform 0.3s;
+      }
+      .nav-links a:hover {
+        color: var(--eco-lime);
+      }
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+      .nav-btn {
+        background: var(--eco-green);
+        color: var(--eco-white);
+        border: none;
+        padding: 0.6rem 1.4rem;
+        border-radius: 50px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .nav-btn:hover {
+        background: var(--eco-bright);
+        transform: translateY(-1px);
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 0.4rem;
+      }
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--eco-glow);
+        transition: 0.3s;
+      }
+
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+          flex-direction: column;
+          gap: 0;
+          position: fixed;
+          top: 64px;
+          left: 0;
+          right: 0;
+          background: rgba(10, 26, 15, 0.98);
+          border-bottom: 1px solid rgba(76, 175, 110, 0.15);
+          padding: 1rem 0;
+          z-index: 999;
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .nav-links li {
+          border-bottom: 1px solid rgba(76, 175, 110, 0.05);
+        }
+        .nav-links a {
+          display: block;
+          padding: 0.9rem 2rem;
+          font-size: 1rem;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .nav-btn {
+          display: none;
+        }
+        .hero-visual {
+          display: none;
+        }
+        .hero-content {
+          max-width: 100%;
+        }
+      }
+
+      .page {
+        min-height: 100vh;
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+
+      /* ── HOME ── */
+      #home {
+        position: relative;
+        overflow: hidden;
+      }
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 8rem 3rem 4rem;
+        position: relative;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 80% 80% at 60% 50%,
+            rgba(45, 122, 62, 0.25) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 40% 40% at 80% 20%,
+            rgba(139, 195, 74, 0.12) 0%,
+            transparent 60%
+          ),
+          var(--eco-dark);
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 650px;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(76, 175, 110, 0.15);
+        border: 1px solid rgba(76, 175, 110, 0.3);
+        padding: 0.4rem 1rem;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        color: var(--eco-bright);
+        letter-spacing: 0.1em;
+        margin-bottom: 1.5rem;
+        animation: fadeUp 0.8s ease both;
+      }
+      .hero-badge::before {
+        content: "🌿";
+      }
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.8rem, 6vw, 5rem);
+        font-weight: 900;
+        line-height: 1.05;
+        color: var(--eco-white);
+        margin-bottom: 1.5rem;
+        animation: fadeUp 0.8s 0.15s ease both;
+      }
+      .hero-title .highlight {
+        color: var(--eco-lime);
+      }
+      .hero-subtitle {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-bottom: 2.5rem;
+        animation: fadeUp 0.8s 0.3s ease both;
+        max-width: 500px;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        animation: fadeUp 0.8s 0.45s ease both;
+      }
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--eco-green),
+          var(--eco-bright)
+        );
+        color: var(--eco-white);
+        border: none;
+        padding: 0.9rem 2.2rem;
+        border-radius: 50px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 20px rgba(76, 175, 110, 0.3);
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(76, 175, 110, 0.5);
+      }
+      .btn-secondary {
+        background: transparent;
+        border: 1px solid rgba(76, 175, 110, 0.4);
+        color: var(--eco-bright);
+        padding: 0.9rem 2.2rem;
+        border-radius: 50px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .btn-secondary:hover {
+        background: rgba(76, 175, 110, 0.1);
+        border-color: var(--eco-bright);
+      }
+      .hero-visual {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+      }
+      .hero-3d-preview {
+        width: 480px;
+        height: 480px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(76, 175, 110, 0.1) 0%,
+          transparent 70%
+        );
+        border: 1px solid rgba(76, 175, 110, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: rotate 20s linear infinite;
+        position: relative;
+      }
+      .hero-orb {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 35% 35%,
+          rgba(139, 195, 74, 0.3),
+          rgba(45, 122, 62, 0.15),
+          transparent
+        );
+        border: 1px solid rgba(139, 195, 74, 0.2);
+        animation: pulse 4s ease-in-out infinite;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 6rem;
+      }
+      .tagline-bar {
+        background: rgba(76, 175, 110, 0.08);
+        border-top: 1px solid rgba(76, 175, 110, 0.1);
+        padding: 1.2rem 3rem;
+        text-align: center;
+        font-family: "Space Mono", monospace;
+        font-size: 0.9rem;
+        color: var(--eco-bright);
+        letter-spacing: 0.2em;
+      }
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        padding: 4rem 3rem;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .stat-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(76, 175, 110, 0.15);
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s;
+        animation: fadeUp 0.8s ease both;
+      }
+      .stat-card:hover {
+        border-color: var(--eco-bright);
+        transform: translateY(-4px);
+      }
+      .stat-num {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--eco-lime);
+      }
+      .stat-label {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-top: 0.3rem;
+      }
+      .section {
+        padding: 5rem 3rem;
+      }
+      .section-tag {
+        display: inline-block;
+        font-family: "Space Mono", monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
+        color: var(--eco-bright);
+        background: rgba(76, 175, 110, 0.1);
+        border: 1px solid rgba(76, 175, 110, 0.2);
+        padding: 0.3rem 0.8rem;
+        border-radius: 4px;
+        margin-bottom: 1.2rem;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 700;
+        color: var(--eco-white);
+        line-height: 1.15;
+        margin-bottom: 1rem;
+      }
+      .section-title span {
+        color: var(--eco-lime);
+      }
+      .section-desc {
+        color: var(--text-muted);
+        font-size: 1.05rem;
+        line-height: 1.7;
+        max-width: 600px;
+      }
+
+      /* ── EDUKASI ── */
+      .edu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+      .edu-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(76, 175, 110, 0.12);
+        border-radius: 20px;
+        padding: 2.5rem;
+        transition: all 0.4s;
+        position: relative;
+        overflow: hidden;
+      }
+      .edu-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--eco-green), var(--eco-lime));
+        transform: scaleX(0);
+        transition: 0.4s;
+        transform-origin: left;
+      }
+      .edu-card:hover::before {
+        transform: scaleX(1);
+      }
+      .edu-card:hover {
+        border-color: rgba(76, 175, 110, 0.3);
+        transform: translateY(-4px);
+      }
+      .edu-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+      .edu-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        color: var(--eco-white);
+        margin-bottom: 0.8rem;
+      }
+      .edu-card p {
+        color: var(--text-muted);
+        line-height: 1.7;
+        font-size: 0.95rem;
+      }
+      .edu-tag {
+        display: inline-block;
+        margin-top: 1rem;
+        font-size: 0.75rem;
+        color: var(--eco-bright);
+        background: rgba(76, 175, 110, 0.1);
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-weight: 500;
+      }
+
+      /* ── MATERIAL ── */
+      .material-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+      .material-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(76, 175, 110, 0.12);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s;
+      }
+      .material-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(139, 195, 74, 0.4);
+      }
+      .material-thumb {
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        background: linear-gradient(
+          135deg,
+          rgba(45, 122, 62, 0.2),
+          rgba(139, 195, 74, 0.1)
+        );
+      }
+      .material-info {
+        padding: 1.5rem;
+      }
+      .material-info h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        color: var(--eco-white);
+        margin-bottom: 0.5rem;
+      }
+      .material-info p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+      .material-bar {
+        margin-top: 1rem;
+        height: 4px;
+        background: rgba(76, 175, 110, 0.1);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .material-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--eco-green), var(--eco-lime));
+        border-radius: 2px;
+        transition: width 1s ease;
+      }
+
+      /* ── RUMAH 3D ── */
+      #three-canvas {
+        width: 100%;
+        height: 520px;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(76, 175, 110, 0.2);
+        margin-top: 3rem;
+        position: relative;
+        background: #0d2015;
+      }
+      .three-controls {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+      }
+      .ctrl-btn {
+        background: rgba(76, 175, 110, 0.15);
+        border: 1px solid rgba(76, 175, 110, 0.3);
+        color: var(--eco-bright);
+        padding: 0.6rem 1.4rem;
+        border-radius: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .ctrl-btn:hover,
+      .ctrl-btn.active {
+        background: var(--eco-green);
+        color: var(--eco-white);
+        border-color: var(--eco-green);
+      }
+      .three-info {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .info-box {
+        background: rgba(45, 122, 62, 0.1);
+        border: 1px solid rgba(76, 175, 110, 0.1);
+        border-radius: 12px;
+        padding: 1rem;
+        text-align: center;
+      }
+      .info-box .val {
+        font-family: "Space Mono", monospace;
+        font-size: 1.1rem;
+        color: var(--eco-lime);
+      }
+      .info-box .lbl {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-top: 0.3rem;
+      }
+
+      /* ── LOGIN MODAL ── */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 12, 8, 0.9);
+        backdrop-filter: blur(10px);
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-overlay.show {
+        display: flex;
+      }
+      .modal {
+        background: var(--eco-mid);
+        border: 1px solid rgba(76, 175, 110, 0.2);
+        border-radius: 24px;
+        padding: 3rem;
+        width: 90%;
+        max-width: 440px;
+        animation: scaleIn 0.3s ease;
+      }
+      .modal h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        color: var(--eco-white);
+        margin-bottom: 0.5rem;
+      }
+      .modal p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin-bottom: 2rem;
+      }
+      .form-group {
+        margin-bottom: 1.2rem;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--eco-glow);
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+      }
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        background: rgba(10, 26, 15, 0.8);
+        border: 1px solid rgba(76, 175, 110, 0.2);
+        color: var(--eco-cream);
+        padding: 0.8rem 1rem;
+        border-radius: 10px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.95rem;
+        transition: border-color 0.3s;
+        outline: none;
+      }
+      .form-group input:focus,
+      .form-group select:focus {
+        border-color: var(--eco-bright);
+      }
+      .form-tabs {
+        display: flex;
+        gap: 0;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(76, 175, 110, 0.2);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .form-tab {
+        flex: 1;
+        padding: 0.7rem;
+        text-align: center;
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        transition: 0.3s;
+        background: none;
+        border: none;
+        font-family: "DM Sans", sans-serif;
+      }
+      .form-tab.active {
+        background: var(--eco-green);
+        color: var(--eco-white);
+      }
+      .modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+      .modal-close:hover {
+        color: var(--eco-white);
+      }
+      .modal-wrap {
+        position: relative;
+      }
+      .msg-box {
+        padding: 0.8rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        font-size: 0.85rem;
+        display: none;
+      }
+      .msg-box.success {
+        background: rgba(76, 175, 110, 0.15);
+        color: var(--eco-bright);
+        border: 1px solid rgba(76, 175, 110, 0.3);
+      }
+      .msg-box.error {
+        background: rgba(255, 80, 80, 0.1);
+        color: #f48;
+        border: 1px solid rgba(255, 80, 80, 0.2);
+      }
+
+      /* ── LOADING SPINNER ── */
+      .firebase-loading {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(76, 175, 110, 0.3);
+        border-top-color: var(--eco-bright);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ══ PROJECT MODAL ══ */
+      .project-modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 12, 8, 0.92);
+        backdrop-filter: blur(14px);
+        z-index: 4000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+      .project-modal-overlay.show {
+        display: flex;
+      }
+      .project-modal-box {
+        background: var(--eco-mid);
+        border: 1px solid rgba(76, 175, 110, 0.25);
+        border-radius: 24px;
+        width: 90%;
+        max-width: 620px;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: scaleIn 0.3s ease;
+        position: relative;
+      }
+      .project-modal-thumb {
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        border-radius: 22px 22px 0 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .project-modal-thumb::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          transparent 40%,
+          rgba(10, 26, 15, 0.7)
+        );
+      }
+      .project-modal-body {
+        padding: 2rem;
+      }
+      .project-modal-tags {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+      }
+      .project-modal-tag {
+        font-size: 0.75rem;
+        color: var(--eco-lime);
+        background: rgba(139, 195, 74, 0.12);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        border: 1px solid rgba(139, 195, 74, 0.2);
+      }
+      .project-modal-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        color: var(--eco-white);
+        margin-bottom: 0.8rem;
+        line-height: 1.2;
+      }
+      .project-modal-desc {
+        color: var(--text-muted);
+        line-height: 1.8;
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+      }
+      .project-modal-features {
+        margin-bottom: 1.5rem;
+      }
+      .project-modal-features h4 {
+        color: var(--eco-bright);
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.8rem;
+        font-family: "Space Mono", monospace;
+      }
+      .project-modal-features ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .project-modal-features li {
+        color: var(--eco-glow);
+        font-size: 0.9rem;
+        padding-left: 1.2rem;
+        position: relative;
+      }
+      .project-modal-features li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--eco-lime);
+      }
+      .project-modal-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .project-modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        z-index: 10;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(10, 26, 15, 0.7);
+        border: 1px solid rgba(76, 175, 110, 0.2);
+        color: var(--eco-glow);
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(8px);
+      }
+      .project-modal-close:hover {
+        background: rgba(255, 80, 80, 0.2);
+        color: #f88;
+        border-color: rgba(255, 80, 80, 0.3);
+      }
+
+      /* ── DASHBOARD ── */
+      #dashboard-page {
+        position: fixed;
+        inset: 0;
+        z-index: 3000;
+        background: var(--eco-dark);
+        overflow-y: auto;
+        display: none;
+      }
+      #dashboard-page.show {
+        display: block;
+      }
+      .dash-header {
+        background: rgba(10, 26, 15, 0.95);
+        padding: 1.2rem 3rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(76, 175, 110, 0.15);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .dash-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        color: var(--eco-bright);
+      }
+      .dash-user {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--eco-glow);
+        font-size: 0.9rem;
+      }
+      .dash-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--eco-green), var(--eco-lime));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.85rem;
+        color: var(--eco-white);
+      }
+      .dash-body {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        min-height: calc(100vh - 64px);
+      }
+      .dash-sidebar {
+        background: rgba(26, 58, 32, 0.3);
+        border-right: 1px solid rgba(76, 175, 110, 0.1);
+        padding: 2rem 1.5rem;
+      }
+      .dash-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.8rem 1rem;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-bottom: 0.4rem;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        transition: all 0.3s;
+      }
+      .dash-nav-item:hover,
+      .dash-nav-item.active {
+        background: rgba(76, 175, 110, 0.15);
+        color: var(--eco-bright);
+      }
+      .dash-nav-item span {
+        font-size: 1.1rem;
+      }
+      .dash-content {
+        padding: 2.5rem;
+      }
+      .dash-section {
+        display: none;
+      }
+      .dash-section.active {
+        display: block;
+      }
+      .dash-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        color: var(--eco-white);
+        margin-bottom: 1.5rem;
+      }
+      .dash-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+      .dash-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(76, 175, 110, 0.12);
+        border-radius: 16px;
+        padding: 1.5rem;
+        text-align: center;
+      }
+      .dash-card .num {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        color: var(--eco-lime);
+      }
+      .dash-card .lbl {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-top: 0.3rem;
+      }
+      .dash-form {
+        background: var(--card-bg);
+        border: 1px solid rgba(76, 175, 110, 0.12);
+        border-radius: 16px;
+        padding: 2rem;
+        max-width: 600px;
+      }
+      .dash-form h3 {
+        color: var(--eco-white);
+        margin-bottom: 1.5rem;
+        font-size: 1.1rem;
+      }
+      textarea {
+        width: 100%;
+        background: rgba(10, 26, 15, 0.8);
+        border: 1px solid rgba(76, 175, 110, 0.2);
+        color: var(--eco-cream);
+        padding: 0.8rem 1rem;
+        border-radius: 10px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.9rem;
+        resize: vertical;
+        min-height: 100px;
+        outline: none;
+        transition: border-color 0.3s;
+      }
+      textarea:focus {
+        border-color: var(--eco-bright);
+      }
+      .dash-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+      .dash-table th,
+      .dash-table td {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid rgba(76, 175, 110, 0.08);
+        font-size: 0.875rem;
+      }
+      .dash-table th {
+        color: var(--eco-bright);
+        font-weight: 600;
+        font-size: 0.8rem;
+        letter-spacing: 0.05em;
+      }
+      .dash-table td {
+        color: var(--eco-cream);
+      }
+      .dash-table tr:hover td {
+        background: rgba(76, 175, 110, 0.05);
+      }
+      .role-badge {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.7rem;
+        border-radius: 20px;
+        font-weight: 600;
+      }
+      .role-admin {
+        background: rgba(76, 175, 110, 0.2);
+        color: var(--eco-bright);
+      }
+      .role-viewer {
+        background: rgba(200, 181, 96, 0.15);
+        color: var(--accent-gold);
+      }
+      .action-btn {
+        background: rgba(76, 175, 110, 0.15);
+        border: 1px solid rgba(76, 175, 110, 0.2);
+        color: var(--eco-bright);
+        padding: 0.3rem 0.8rem;
+        border-radius: 6px;
+        font-size: 0.78rem;
+        cursor: pointer;
+        transition: 0.3s;
+        font-family: "DM Sans", sans-serif;
+        margin-right: 0.4rem;
+      }
+      .action-btn:hover {
+        background: var(--eco-green);
+        color: var(--eco-white);
+      }
+      .action-btn.del {
+        border-color: rgba(255, 80, 80, 0.2);
+        color: #f88;
+        background: rgba(255, 80, 80, 0.1);
+      }
+      .action-btn.del:hover {
+        background: rgba(255, 80, 80, 0.3);
+      }
+
+      /* ── PORTFOLIO ── */
+      .portfolio-hero {
+        padding: 8rem 3rem 4rem;
+        background: radial-gradient(
+          ellipse 70% 50% at 50% 0%,
+          rgba(45, 122, 62, 0.2),
+          transparent
+        );
+        text-align: center;
+      }
+      .portfolio-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--eco-mid), var(--eco-green));
+        border: 3px solid rgba(76, 175, 110, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        margin: 0 auto 1.5rem;
+        position: relative;
+      }
+      .portfolio-avatar::after {
+        content: "";
+        position: absolute;
+        inset: -8px;
+        border-radius: 50%;
+        border: 1px dashed rgba(76, 175, 110, 0.3);
+        animation: rotate 10s linear infinite;
+      }
+      .portfolio-name {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 900;
+        color: var(--eco-white);
+        margin-bottom: 0.5rem;
+      }
+      .portfolio-role {
+        font-family: "Space Mono", monospace;
+        font-size: 0.9rem;
+        color: var(--eco-bright);
+        letter-spacing: 0.1em;
+        margin-bottom: 1.5rem;
+      }
+      .portfolio-bio {
+        color: var(--text-muted);
+        max-width: 550px;
+        margin: 0 auto 2.5rem;
+        line-height: 1.7;
+      }
+      .portfolio-socials {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .social-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--card-bg);
+        border: 1px solid rgba(76, 175, 110, 0.2);
+        color: var(--eco-glow);
+        padding: 0.6rem 1.2rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-family: "DM Sans", sans-serif;
+      }
+      .social-btn:hover {
+        border-color: var(--eco-bright);
+        color: var(--eco-white);
+        transform: translateY(-2px);
+      }
+
+      /* ── PROJECT CARDS ── */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+      .project-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(76, 175, 110, 0.12);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s;
+        cursor: pointer;
+        position: relative;
+      }
+      .project-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(76, 175, 110, 0.4);
+        box-shadow: 0 12px 40px rgba(76, 175, 110, 0.15);
+      }
+      .project-thumb {
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .project-thumb .view-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 26, 15, 0.82);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--eco-lime);
+        font-family: "Space Mono", monospace;
+        font-size: 0.95rem;
+        letter-spacing: 0.1em;
+        opacity: 0;
+        transition: 0.3s;
+        pointer-events: none;
+        gap: 0.5rem;
+        flex-direction: column;
+      }
+      .view-overlay-icon {
+        font-size: 1.8rem;
+      }
+      .project-card:hover .view-overlay {
+        opacity: 1;
+      }
+      .project-info {
+        padding: 1.5rem;
+      }
+      .project-info h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.15rem;
+        color: var(--eco-white);
+        margin-bottom: 0.5rem;
+      }
+      .project-info p {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        line-height: 1.6;
+      }
+      .project-tags {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 0.75rem;
+      }
+      .project-tag {
+        font-size: 0.72rem;
+        color: var(--eco-lime);
+        background: rgba(139, 195, 74, 0.1);
+        padding: 0.2rem 0.6rem;
+        border-radius: 4px;
+      }
+
+      /* ── SKILLS ── */
+      .skills-area {
+        position: relative;
+        min-height: 320px;
+        border: 1px dashed rgba(76, 175, 110, 0.2);
+        border-radius: 20px;
+        overflow: hidden;
+        margin-top: 2rem;
+        background: rgba(10, 26, 15, 0.4);
+      }
+      .skill-bubble {
+        position: absolute;
+        background: linear-gradient(
+          135deg,
+          rgba(45, 122, 62, 0.6),
+          rgba(76, 175, 110, 0.3)
+        );
+        border: 1px solid rgba(76, 175, 110, 0.4);
+        border-radius: 12px;
+        padding: 0.8rem 1.4rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.4rem;
+        cursor: grab;
+        user-select: none;
+        transition:
+          box-shadow 0.3s,
+          transform 0.1s;
+        animation: float var(--dur, 4s) ease-in-out infinite;
+        animation-delay: var(--delay, 0s);
+        min-width: 90px;
+      }
+      .skill-bubble:active {
+        cursor: grabbing;
+        box-shadow: 0 8px 30px rgba(76, 175, 110, 0.4);
+      }
+      .skill-icon {
+        font-size: 1.8rem;
+      }
+      .skill-name {
+        font-size: 0.78rem;
+        color: var(--eco-glow);
+        font-weight: 500;
+      }
+      .skill-pct {
+        font-family: "Space Mono", monospace;
+        font-size: 0.75rem;
+        color: var(--eco-lime);
+      }
+
+      /* ── CONTACT ── */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-top: 3rem;
+      }
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: var(--card-bg);
+        border: 1px solid rgba(76, 175, 110, 0.12);
+        border-radius: 14px;
+        padding: 1.2rem 1.5rem;
+        transition: all 0.3s;
+      }
+      .contact-item:hover {
+        border-color: rgba(76, 175, 110, 0.3);
+        transform: translateX(4px);
+      }
+      .contact-item-icon {
+        font-size: 1.5rem;
+      }
+      .contact-item-text h4 {
+        color: var(--eco-white);
+        font-size: 0.9rem;
+        margin-bottom: 0.2rem;
+      }
+      .contact-item-text p {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+      .contact-form {
+        background: var(--card-bg);
+        border: 1px solid rgba(76, 175, 110, 0.12);
+        border-radius: 20px;
+        padding: 2rem;
+      }
+      .contact-form h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        color: var(--eco-white);
+        margin-bottom: 1.5rem;
+      }
+
+      footer {
+        background: rgba(10, 26, 15, 0.8);
+        border-top: 1px solid rgba(76, 175, 110, 0.1);
+        padding: 2rem 3rem;
+        text-align: center;
+      }
+      footer p {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+      footer span {
+        color: var(--eco-bright);
+      }
+
+      /* ── TOAST ── */
+      .toast {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 9000;
+        background: var(--eco-mid);
+        border: 1px solid rgba(76, 175, 110, 0.3);
+        border-radius: 12px;
+        padding: 1rem 1.5rem;
+        display: none;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.9rem;
+        color: var(--eco-glow);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        animation: slideInRight 0.3s ease;
+      }
+      .toast.show {
+        display: flex;
+      }
+
+      /* ── ANIMATIONS ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes rotate {
+        from {
+          transform: rotate(0);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.07);
+        }
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-14px);
+        }
+      }
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .scroll-reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .scroll-reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ── DARK/LIGHT TOGGLE ── */
+      .theme-toggle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(76, 175, 110, 0.15);
+        border: 1px solid rgba(76, 175, 110, 0.3);
+        color: var(--eco-cream);
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .theme-toggle:hover {
+        background: var(--eco-green);
+        transform: rotate(20deg);
+      }
+
+      /* ── MAP ── */
+      #map-leaflet {
+        width: 100%;
+        height: 420px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(76, 175, 110, 0.2);
+        margin-top: 2rem;
+        z-index: 1;
+      }
+      .map-legend {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+      }
+      .legend-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+      .map-popup-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .map-loc-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(76, 175, 110, 0.12);
+        border-radius: 14px;
+        padding: 1.2rem;
+        transition: 0.3s;
+        cursor: pointer;
+      }
+      .map-loc-card:hover {
+        border-color: rgba(76, 175, 110, 0.4);
+        transform: translateY(-3px);
+      }
+      .map-loc-card h4 {
+        color: var(--eco-white);
+        font-size: 0.95rem;
+        margin-bottom: 0.3rem;
+      }
+      .map-loc-card p {
+        color: var(--text-muted);
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+      .map-loc-card .loc-tag {
+        font-size: 0.72rem;
+        color: var(--eco-lime);
+        background: rgba(139, 195, 74, 0.1);
+        padding: 0.2rem 0.6rem;
+        border-radius: 4px;
+        margin-top: 0.6rem;
+        display: inline-block;
+      }
+
+      /* ── BLOG ── */
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+      .blog-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(76, 175, 110, 0.12);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: 0.4s;
+        cursor: pointer;
+      }
+      .blog-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(76, 175, 110, 0.35);
+      }
+      .blog-thumb {
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        position: relative;
+      }
+      .blog-body {
+        padding: 1.5rem;
+      }
+      .blog-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .blog-cat {
+        font-size: 0.72rem;
+        color: var(--eco-lime);
+        background: rgba(139, 195, 74, 0.1);
+        padding: 0.25rem 0.7rem;
+        border-radius: 20px;
+        font-weight: 600;
+      }
+      .blog-date {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        font-family: "Space Mono", monospace;
+      }
+      .blog-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.15rem;
+        color: var(--eco-white);
+        margin-bottom: 0.6rem;
+        line-height: 1.3;
+      }
+      .blog-card p {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        line-height: 1.6;
+      }
+      .blog-read {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-top: 1rem;
+        font-size: 0.82rem;
+        color: var(--eco-bright);
+        font-weight: 600;
+        transition: 0.3s;
+      }
+      .blog-card:hover .blog-read {
+        color: var(--eco-lime);
+      }
+      .blog-search {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+      }
+      .blog-search input {
+        flex: 1;
+        min-width: 200px;
+        background: rgba(10, 26, 15, 0.6);
+        border: 1px solid rgba(76, 175, 110, 0.2);
+        color: var(--eco-cream);
+        padding: 0.75rem 1.2rem;
+        border-radius: 50px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.9rem;
+        outline: none;
+        transition: 0.3s;
+      }
+      .blog-search input:focus {
+        border-color: var(--eco-bright);
+      }
+      .blog-filter {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.5rem;
+      }
+      .filter-btn {
+        background: transparent;
+        border: 1px solid rgba(76, 175, 110, 0.2);
+        color: var(--text-muted);
+        padding: 0.4rem 1rem;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: 0.3s;
+        font-family: "DM Sans", sans-serif;
+      }
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: var(--eco-green);
+        color: var(--eco-white);
+        border-color: var(--eco-green);
+      }
+      .blog-detail {
+        display: none;
+        padding: 7rem 3rem 4rem;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .blog-detail.show {
+        display: block;
+      }
+      .blog-detail-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--eco-bright);
+        font-size: 0.9rem;
+        cursor: pointer;
+        margin-bottom: 2rem;
+        transition: 0.3s;
+        background: none;
+        border: none;
+        font-family: "DM Sans", sans-serif;
+      }
+      .blog-detail-back:hover {
+        color: var(--eco-lime);
+      }
+      .blog-detail h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        color: var(--eco-white);
+        line-height: 1.2;
+        margin-bottom: 1rem;
+      }
+      .blog-detail-content {
+        color: var(--text-muted);
+        line-height: 1.9;
+        font-size: 1rem;
+      }
+      .blog-detail-content p {
+        margin-bottom: 1.2rem;
+      }
+      .blog-detail-content h3 {
+        font-family: "Playfair Display", serif;
+        color: var(--eco-white);
+        font-size: 1.3rem;
+        margin: 1.8rem 0 0.8rem;
+      }
+      .blog-detail-content ul {
+        margin-left: 1.5rem;
+        margin-bottom: 1.2rem;
+      }
+      .blog-detail-content li {
+        margin-bottom: 0.4rem;
+      }
+      .blog-list-view {
+        display: block;
+      }
+      .blog-list-view.hidden {
+        display: none;
+      }
+
+      /* ── MOBILE ── */
+      @media (max-width: 768px) {
+        nav {
+          padding: 0.9rem 1rem;
+        }
+        .hero {
+          padding: 5rem 1rem 2rem;
+        }
+        .hero-title {
+          font-size: 2rem;
+        }
+        .hero-btns {
+          flex-direction: column;
+        }
+        .btn-primary,
+        .btn-secondary {
+          width: 100%;
+          text-align: center;
+        }
+        .stats-row {
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+          padding: 2rem 1rem;
+        }
+        .section {
+          padding: 2.5rem 1rem;
+        }
+        .edu-grid,
+        .material-grid,
+        .projects-grid,
+        .blog-grid {
+          grid-template-columns: 1fr;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+        .portfolio-hero {
+          padding: 5rem 1rem 2rem;
+        }
+        .three-info {
+          grid-template-columns: 1fr 1fr;
+        }
+        .map-popup-list {
+          grid-template-columns: 1fr;
+        }
+        .dash-body {
+          grid-template-columns: 1fr;
+        }
+        .dash-sidebar {
+          display: none;
+        }
+        .dash-cards {
+          grid-template-columns: 1fr 1fr;
+        }
+        .blog-detail {
+          padding: 5rem 1rem 3rem;
+        }
+        footer {
+          padding: 1.5rem 1rem;
+        }
+        .about-grid {
+          grid-template-columns: 1fr !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── NAVBAR ── -->
+    <nav id="navbar">
+      <div class="nav-logo">Eco<span>House</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" onclick="showPage('home')">🏠 Home</a></li>
+        <li><a href="#" onclick="showPage('edukasi')">📚 Edukasi</a></li>
+        <li><a href="#" onclick="showPage('material')">🧱 Material</a></li>
+        <li><a href="#" onclick="showPage('rumah3d')">🏗️ Rumah 3D</a></li>
+        <li><a href="#" onclick="showPage('peta')">🗺️ Peta</a></li>
+        <li><a href="#" onclick="showPage('blog')">📰 Blog</a></li>
+        <li><a href="#" onclick="showPage('portfolio')">👨‍💻 Portfolio</a></li>
+      </ul>
+      <div style="display: flex; gap: 0.6rem; align-items: center">
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          onclick="toggleTheme()"
+          title="Toggle Dark/Light"
+        >
+          🌙
+        </button>
+        <button class="nav-btn" onclick="openLogin()" id="loginBtn">
+          Login
+        </button>
+        <button
+          class="nav-btn"
+          onclick="openDashboard()"
+          id="dashBtn"
+          style="display: none"
+        >
+          Dashboard
+        </button>
+        <button
+          class="nav-btn"
+          onclick="doLogout()"
+          id="logoutBtn"
+          style="
+            display: none;
+            background: rgba(255, 80, 80, 0.2);
+            border: 1px solid rgba(255, 80, 80, 0.3);
+          "
+        >
+          Logout
+        </button>
+        <button class="hamburger" id="hamburger" onclick="toggleNav()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ══ PAGE: HOME ══ -->
+    <div class="page active" id="home">
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <div class="hero-badge">ECO-FRIENDLY INNOVATION</div>
+          <h1 class="hero-title">
+            Ubah <span class="highlight">Sampah Plastik</span><br />Menjadi
+            Rumah<br />Masa Depan
+          </h1>
+          <p class="hero-subtitle">
+            Solusi inovatif untuk krisis sampah plastik Indonesia. Membangun
+            hunian layak, terjangkau, dan ramah lingkungan dari limbah yang ada
+            di sekitar kita.
+          </p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="showPage('edukasi')">
+              Mulai Jelajahi 🌿
+            </button>
+            <button class="btn-secondary" onclick="showPage('rumah3d')">
+              Lihat Rumah 3D 🏠
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-3d-preview"><div class="hero-orb">🏡</div></div>
+        </div>
+      </div>
+      <div class="tagline-bar">
+        "SAMPAH HARI INI, RUMAH UNTUK MASA DEPAN." &nbsp;—&nbsp; ECOHOUSE 2025
+      </div>
+      <div class="stats-row">
+        <div class="stat-card scroll-reveal">
+          <div class="stat-num">68M+</div>
+          <div class="stat-label">
+            Ton sampah plastik per tahun di Indonesia
+          </div>
+        </div>
+        <div class="stat-card scroll-reveal" style="animation-delay: 0.1s">
+          <div class="stat-num">40%</div>
+          <div class="stat-label">
+            Dapat didaur ulang menjadi material bangunan
+          </div>
+        </div>
+        <div class="stat-card scroll-reveal" style="animation-delay: 0.2s">
+          <div class="stat-num">3x</div>
+          <div class="stat-label">Lebih tahan lama dari bata konvensional</div>
+        </div>
+      </div>
+      <div class="section">
+        <div style="text-align: center">
+          <div class="section-tag">KENAPA ECOHOUSE?</div>
+          <h2 class="section-title" style="text-align: center">
+            Tiga Pilar <span>Keberlanjutan</span>
+          </h2>
+        </div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+          "
+        >
+          <div class="edu-card scroll-reveal">
+            <div class="edu-icon">♻️</div>
+            <h3>Ramah Lingkungan</h3>
+            <p>
+              Mengurangi sampah plastik yang mencemari lautan, tanah, dan udara
+              di sekitar kita.
+            </p>
+          </div>
+          <div class="edu-card scroll-reveal" style="transition-delay: 0.1s">
+            <div class="edu-icon">💰</div>
+            <h3>Hemat Biaya</h3>
+            <p>
+              Biaya konstruksi lebih rendah hingga 40% dibanding bangunan
+              konvensional.
+            </p>
+          </div>
+          <div class="edu-card scroll-reveal" style="transition-delay: 0.2s">
+            <div class="edu-icon">🏘️</div>
+            <h3>Hunian Layak</h3>
+            <p>
+              Memberikan solusi perumahan terjangkau bagi masyarakat
+              berpenghasilan rendah.
+            </p>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <p>
+          © 2025 <span>EcoHouse</span> — Dibuat dengan 💚 oleh
+          <span>Mirza</span>
+        </p>
+      </footer>
+    </div>
+
+    <!-- ══ PAGE: EDUKASI ══ -->
+    <div class="page" id="edukasi">
+      <div style="padding-top: 5rem"></div>
+      <div class="section">
+        <div class="section-tag">EDUKASI & WAWASAN</div>
+        <h2 class="section-title">Krisis Plastik <span>Indonesia</span></h2>
+        <p class="section-desc">
+          Memahami masalah adalah langkah pertama menuju solusi. Mari kita
+          pelajari dampak nyata sampah plastik.
+        </p>
+        <div class="edu-grid">
+          <div class="edu-card scroll-reveal">
+            <div class="edu-icon">🌊</div>
+            <h3>Indonesia Penyumbang Sampah Plastik Terbesar ke-2</h3>
+            <p>
+              Indonesia merupakan penyumbang sampah plastik ke laut terbesar
+              kedua di dunia, menghasilkan sekitar 3,2 juta ton sampah plastik
+              per tahun yang tidak terkelola dengan baik.
+            </p>
+            <span class="edu-tag">📊 Fakta Lingkungan</span>
+          </div>
+          <div class="edu-card scroll-reveal" style="transition-delay: 0.1s">
+            <div class="edu-icon">🧬</div>
+            <h3>Bahaya Mikroplastik bagi Kesehatan</h3>
+            <p>
+              Plastik yang terurai menjadi partikel kecil (mikroplastik) masuk
+              ke rantai makanan. Penelitian menunjukkan mikroplastik ditemukan
+              dalam darah manusia, paru-paru, hingga ASI ibu menyusui.
+            </p>
+            <span class="edu-tag">🏥 Dampak Kesehatan</span>
+          </div>
+          <div class="edu-card scroll-reveal" style="transition-delay: 0.2s">
+            <div class="edu-icon">🌡️</div>
+            <h3>Perubahan Iklim & Emisi CO₂</h3>
+            <p>
+              Pembakaran sampah plastik menghasilkan gas beracun dan
+              berkontribusi pada emisi karbon dioksida yang mempercepat
+              pemanasan global dan perubahan iklim.
+            </p>
+            <span class="edu-tag">🌍 Iklim Global</span>
+          </div>
+          <div class="edu-card scroll-reveal" style="transition-delay: 0.3s">
+            <div class="edu-icon">🐠</div>
+            <h3>Kehancuran Ekosistem Laut</h3>
+            <p>
+              Lebih dari 700 spesies laut terancam akibat plastik. Terumbu
+              karang, mangrove, dan biota laut lainnya rusak parah akibat sampah
+              plastik yang mencemari perairan Indonesia.
+            </p>
+            <span class="edu-tag">🌊 Ekosistem</span>
+          </div>
+          <div class="edu-card scroll-reveal" style="transition-delay: 0.4s">
+            <div class="edu-icon">🏗️</div>
+            <h3>Solusi: Plastik Menjadi Material Bangunan</h3>
+            <p>
+              Plastik yang dicacah, dileleh, dan dicetak ulang bisa menjadi
+              bata, panel dinding, bahkan seluruh struktur rumah. Teknologi ini
+              sudah digunakan di Kolombia, Kenya, dan mulai berkembang di
+              Indonesia.
+            </p>
+            <span class="edu-tag">✅ Solusi Inovatif</span>
+          </div>
+          <div class="edu-card scroll-reveal" style="transition-delay: 0.5s">
+            <div class="edu-icon">📈</div>
+            <h3>Peluang Ekonomi Sirkular</h3>
+            <p>
+              Model ekonomi sirkular berbasis daur ulang plastik dapat
+              menciptakan lapangan kerja baru, mengurangi kemiskinan, dan
+              membangun industri hijau yang berkelanjutan di Indonesia.
+            </p>
+            <span class="edu-tag">💼 Ekonomi Hijau</span>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <p>
+          © 2025 <span>EcoHouse</span> —
+          <span>Sampah hari ini, rumah untuk masa depan.</span>
+        </p>
+      </footer>
+    </div>
+
+    <!-- ══ PAGE: MATERIAL ══ -->
+    <div class="page" id="material">
+      <div style="padding-top: 5rem"></div>
+      <div class="section">
+        <div class="section-tag">BAHAN BANGUNAN</div>
+        <h2 class="section-title">Material <span>EcoHouse</span></h2>
+        <p class="section-desc">
+          Setiap komponen bangunan dipilih dan diproses dengan teliti untuk
+          memastikan kualitas, keamanan, dan keberlanjutan.
+        </p>
+        <div class="material-grid">
+          <div class="material-card scroll-reveal">
+            <div
+              class="material-thumb"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(0, 150, 200, 0.15),
+                  rgba(0, 100, 150, 0.1)
+                );
+              "
+            >
+              🍶
+            </div>
+            <div class="material-info">
+              <h3>Botol PET</h3>
+              <p>
+                Botol minuman bekas diisi pasir & tanah padat, menjadi "bata
+                botol" yang kuat dan insulatif. Satu rumah membutuhkan ±14.000
+                botol.
+              </p>
+              <div class="material-bar">
+                <div class="material-fill" style="width: 90%"></div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  margin-top: 0.4rem;
+                  font-size: 0.75rem;
+                  color: var(--text-muted);
+                "
+              >
+                <span>Kekuatan Struktural</span
+                ><span style="color: var(--eco-lime)">90%</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="material-card scroll-reveal"
+            style="transition-delay: 0.1s"
+          >
+            <div
+              class="material-thumb"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(100, 200, 80, 0.15),
+                  rgba(60, 150, 50, 0.1)
+                );
+              "
+            >
+              🔩
+            </div>
+            <div class="material-info">
+              <h3>Plastik Daur Ulang (HDPE)</h3>
+              <p>
+                Kantong plastik & kemasan dilebur menjadi lembaran panel atau
+                batang. Ringan, tahan air, tidak berkarat.
+              </p>
+              <div class="material-bar">
+                <div class="material-fill" style="width: 85%"></div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  margin-top: 0.4rem;
+                  font-size: 0.75rem;
+                  color: var(--text-muted);
+                "
+              >
+                <span>Ketahanan Cuaca</span
+                ><span style="color: var(--eco-lime)">85%</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="material-card scroll-reveal"
+            style="transition-delay: 0.2s"
+          >
+            <div
+              class="material-thumb"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(200, 150, 50, 0.15),
+                  rgba(150, 100, 30, 0.1)
+                );
+              "
+            >
+              🪵
+            </div>
+            <div class="material-info">
+              <h3>Bambu & Kayu Daur Ulang</h3>
+              <p>
+                Digunakan sebagai rangka utama bangunan. Bambu lokal memiliki
+                kekuatan tarik setara baja ringan dan dapat dipanen setiap 3-5
+                tahun.
+              </p>
+              <div class="material-bar">
+                <div class="material-fill" style="width: 80%"></div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  margin-top: 0.4rem;
+                  font-size: 0.75rem;
+                  color: var(--text-muted);
+                "
+              >
+                <span>Fleksibilitas</span
+                ><span style="color: var(--eco-lime)">80%</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="material-card scroll-reveal"
+            style="transition-delay: 0.3s"
+          >
+            <div
+              class="material-thumb"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(180, 180, 180, 0.15),
+                  rgba(120, 120, 120, 0.1)
+                );
+              "
+            >
+              🧱
+            </div>
+            <div class="material-info">
+              <h3>Mortar Eco-Semen</h3>
+              <p>
+                Campuran pasir, kapur, dan abu fly ash dari limbah industri.
+                Mengurangi penggunaan semen konvensional hingga 60%.
+              </p>
+              <div class="material-bar">
+                <div class="material-fill" style="width: 75%"></div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  margin-top: 0.4rem;
+                  font-size: 0.75rem;
+                  color: var(--text-muted);
+                "
+              >
+                <span>Ramah Lingkungan</span
+                ><span style="color: var(--eco-lime)">75%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <p>
+          © 2025 <span>EcoHouse</span> —
+          <span>Sampah hari ini, rumah untuk masa depan.</span>
+        </p>
+      </footer>
+    </div>
+
+    <!-- ══ PAGE: RUMAH 3D ══ -->
+    <div class="page" id="rumah3d">
+      <div style="padding-top: 5rem"></div>
+      <div class="section">
+        <div class="section-tag">VISUALISASI INTERAKTIF</div>
+        <h2 class="section-title">Model Rumah <span>3D</span></h2>
+        <p class="section-desc">
+          Putar, zoom, dan eksplorasi desain rumah EcoHouse dari berbagai sudut
+          pandang menggunakan teknologi Three.js.
+        </p>
+        <div class="three-controls">
+          <button class="ctrl-btn active" onclick="setView('default', this)">
+            🏠 Default
+          </button>
+          <button class="ctrl-btn" onclick="setView('top', this)">
+            ⬆️ Atas
+          </button>
+          <button class="ctrl-btn" onclick="setView('side', this)">
+            ↔️ Samping
+          </button>
+          <button class="ctrl-btn" onclick="setView('front', this)">
+            👁️ Depan
+          </button>
+          <button class="ctrl-btn" onclick="toggleAutoRotate(this)">
+            🔄 Auto Putar
+          </button>
+          <button class="ctrl-btn" onclick="resetCamera()">🎯 Reset</button>
+        </div>
+        <div id="three-canvas"></div>
+        <div class="three-info">
+          <div class="info-box">
+            <div class="val">6 × 8 m</div>
+            <div class="lbl">Ukuran Rumah</div>
+          </div>
+          <div class="info-box">
+            <div class="val">14.000</div>
+            <div class="lbl">Botol Plastik</div>
+          </div>
+          <div class="info-box">
+            <div class="val">~Rp 60 Juta</div>
+            <div class="lbl">Estimasi Biaya</div>
+          </div>
+        </div>
+        <div
+          style="
+            margin-top: 1.5rem;
+            padding: 1rem 1.5rem;
+            background: rgba(76, 175, 110, 0.08);
+            border: 1px solid rgba(76, 175, 110, 0.15);
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+          "
+        >
+          💡 <strong style="color: var(--eco-bright)">Tip:</strong> Klik & drag
+          untuk memutar. Scroll/pinch untuk zoom.
+        </div>
+      </div>
+      <footer>
+        <p>
+          © 2025 <span>EcoHouse</span> —
+          <span>Sampah hari ini, rumah untuk masa depan.</span>
+        </p>
+      </footer>
+    </div>
+
+    <!-- ══ PAGE: PORTFOLIO ══ -->
+    <div class="page" id="portfolio">
+      <div style="padding-top: 4rem"></div>
+      <div class="portfolio-hero">
+        <div class="portfolio-avatar">👨‍💻</div>
+        <h1 class="portfolio-name">Mirza</h1>
+        <div class="portfolio-role">// FULL-STACK WEB DEVELOPER</div>
+        <p class="portfolio-bio">
+          Halo! Saya Mirza, seorang web developer yang passionate dalam
+          membangun aplikasi web modern, interaktif, dan bermakna. Saat ini
+          fokus pada teknologi front-end dan pengembangan solusi digital yang
+          berdampak.
+        </p>
+        <div class="portfolio-socials">
+          <a class="social-btn" href="mailto:mirzatiji87@gmail.com">📧 Email</a>
+          <a
+            class="social-btn"
+            href="https://wa.me/6289526940434"
+            target="_blank"
+            >💬 WhatsApp</a
+          >
+          <a
+            class="social-btn"
+            href="https://github.com/mirzatiji87-source"
+            target="_blank"
+            >🐙 GitHub</a
+          >
+          <a
+            class="social-btn"
+            href="https://www.linkedin.com/in/mirzatiji87"
+            target="_blank"
+            >💼 LinkedIn</a
+          >
+          <a
+            class="social-btn"
+            href="https://x.com/MirzaMaulanaaa3"
+            target="_blank"
+            >🐦 Twitter/X</a
+          >
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-tag">TENTANG SAYA</div>
+        <h2 class="section-title">Siapa <span>Mirza?</span></h2>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+          "
+          class="about-grid"
+        >
+          <div class="scroll-reveal">
+            <p
+              style="
+                color: var(--text-muted);
+                line-height: 1.9;
+                font-size: 1rem;
+              "
+            >
+              Saya adalah seorang web developer yang percaya bahwa teknologi
+              dapat menjadi alat perubahan sosial. Perjalanan saya dimulai dari
+              rasa ingin tahu sederhana tentang bagaimana sebuah website bisa
+              bekerja, hingga akhirnya jatuh cinta pada dunia pemrograman.
+            </p>
+            <br />
+            <p
+              style="
+                color: var(--text-muted);
+                line-height: 1.9;
+                font-size: 1rem;
+              "
+            >
+              Proyek EcoHouse ini adalah bukti bahwa saya tidak hanya ingin
+              membuat website yang bagus, tetapi juga yang bermanfaat. Saya
+              ingin membuktikan bahwa developer bisa berkontribusi nyata pada
+              isu lingkungan dan sosial melalui karya digital.
+            </p>
+          </div>
+          <div
+            class="scroll-reveal"
+            style="display: flex; flex-direction: column; gap: 1rem"
+          >
+            <div
+              style="
+                background: var(--card-bg);
+                border: 1px solid rgba(76, 175, 110, 0.12);
+                border-radius: 14px;
+                padding: 1.2rem 1.5rem;
+              "
+            >
+              <div
+                style="
+                  font-size: 0.78rem;
+                  color: var(--eco-bright);
+                  letter-spacing: 0.1em;
+                  margin-bottom: 0.4rem;
+                "
+              >
+                📍 LOKASI
+              </div>
+              <div style="color: var(--eco-glow)">Indonesia 🇮🇩, Wonosobo</div>
+            </div>
+            <div
+              style="
+                background: var(--card-bg);
+                border: 1px solid rgba(76, 175, 110, 0.12);
+                border-radius: 14px;
+                padding: 1.2rem 1.5rem;
+              "
+            >
+              <div
+                style="
+                  font-size: 0.78rem;
+                  color: var(--eco-bright);
+                  letter-spacing: 0.1em;
+                  margin-bottom: 0.4rem;
+                "
+              >
+                💼 STATUS
+              </div>
+              <div style="color: var(--eco-glow)">
+                Open for Work & Collaboration
+              </div>
+            </div>
+            <div
+              style="
+                background: var(--card-bg);
+                border: 1px solid rgba(76, 175, 110, 0.12);
+                border-radius: 14px;
+                padding: 1.2rem 1.5rem;
+              "
+            >
+              <div
+                style="
+                  font-size: 0.78rem;
+                  color: var(--eco-bright);
+                  letter-spacing: 0.1em;
+                  margin-bottom: 0.4rem;
+                "
+              >
+                🎓 FOKUS
+              </div>
+              <div style="color: var(--eco-glow)">
+                Front-End, Full-Stack, UI/UX
+              </div>
+            </div>
+            <div
+              style="
+                background: var(--card-bg);
+                border: 1px solid rgba(76, 175, 110, 0.12);
+                border-radius: 14px;
+                padding: 1.2rem 1.5rem;
+              "
+            >
+              <div
+                style="
+                  font-size: 0.78rem;
+                  color: var(--eco-bright);
+                  letter-spacing: 0.1em;
+                  margin-bottom: 0.4rem;
+                "
+              >
+                ⚡ PASSION
+              </div>
+              <div style="color: var(--eco-glow)">Tech for Social Impact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="section" style="padding-top: 0">
+        <div class="section-tag">KARYA & PROYEK</div>
+        <h2 class="section-title">What I've <span>Built</span></h2>
+        <div class="projects-grid">
+          <div class="project-card scroll-reveal" onclick="openProject(0)">
+            <div
+              class="project-thumb"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(76, 175, 110, 0.2),
+                  rgba(45, 122, 62, 0.1)
+                );
+              "
+            >
+              🌿
+              <div class="view-overlay">
+                <span class="view-overlay-icon">👁️</span>View Project →
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>EcoHouse Website</h3>
+              <p>
+                Website edukasi tentang rumah dari limbah plastik dengan
+                visualisasi 3D interaktif, sistem login Firebase, dan dashboard
+                admin.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">HTML</span
+                ><span class="project-tag">CSS</span
+                ><span class="project-tag">JavaScript</span
+                ><span class="project-tag">Three.js</span
+                ><span class="project-tag">Firebase</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="project-card scroll-reveal"
+            style="transition-delay: 0.1s"
+            onclick="openProject(1)"
+          >
+            <div
+              class="project-thumb"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(33, 150, 243, 0.2),
+                  rgba(13, 71, 161, 0.1)
+                );
+              "
+            >
+              🛒
+              <div class="view-overlay">
+                <span class="view-overlay-icon">👁️</span>View Project →
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Toko Online UMKM</h3>
+              <p>
+                Platform e-commerce sederhana untuk UMKM lokal dengan fitur
+                katalog produk, keranjang belanja, dan WhatsApp checkout.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">PHP</span
+                ><span class="project-tag">MySQL</span
+                ><span class="project-tag">Bootstrap</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="project-card scroll-reveal"
+            style="transition-delay: 0.2s"
+            onclick="openProject(2)"
+          >
+            <div
+              class="project-thumb"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(255, 152, 0, 0.2),
+                  rgba(230, 81, 0, 0.1)
+                );
+              "
+            >
+              📊
+              <div class="view-overlay">
+                <span class="view-overlay-icon">👁️</span>View Project →
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Dashboard Siswa</h3>
+              <p>
+                Sistem manajemen nilai dan absensi siswa berbasis web dengan
+                laporan otomatis dan notifikasi orang tua.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">PHP</span
+                ><span class="project-tag">Chart.js</span
+                ><span class="project-tag">MySQL</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="project-card scroll-reveal"
+            style="transition-delay: 0.3s"
+            onclick="openProject(3)"
+          >
+            <div
+              class="project-thumb"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(156, 39, 176, 0.2),
+                  rgba(74, 20, 140, 0.1)
+                );
+              "
+            >
+              🎵
+              <div class="view-overlay">
+                <span class="view-overlay-icon">👁️</span>View Project →
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Music Player App</h3>
+              <p>
+                Aplikasi pemutar musik berbasis web dengan fitur playlist,
+                visualizer audio, dan desain UI yang modern.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">JavaScript</span
+                ><span class="project-tag">Web Audio API</span
+                ><span class="project-tag">CSS</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="project-card scroll-reveal"
+            style="transition-delay: 0.4s"
+            onclick="openProject(4)"
+          >
+            <div
+              class="project-thumb"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(0, 150, 136, 0.2),
+                  rgba(0, 77, 64, 0.1)
+                );
+              "
+            >
+              🗺️
+              <div class="view-overlay">
+                <span class="view-overlay-icon">👁️</span>View Project →
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Peta Wisata Lokal</h3>
+              <p>
+                Web app peta interaktif tempat wisata tersembunyi di Jawa Tengah
+                dengan ulasan dan foto dari komunitas.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">Leaflet.js</span
+                ><span class="project-tag">PHP</span
+                ><span class="project-tag">API</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="project-card scroll-reveal"
+            style="transition-delay: 0.5s"
+            onclick="openProject(5)"
+          >
+            <div
+              class="project-thumb"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(244, 67, 54, 0.2),
+                  rgba(183, 28, 28, 0.1)
+                );
+              "
+            >
+              ❤️
+              <div class="view-overlay">
+                <span class="view-overlay-icon">👁️</span>View Project →
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Donasi Platform</h3>
+              <p>
+                Platform crowdfunding untuk kampanye sosial dan lingkungan
+                dengan progress tracker dan laporan penggunaan dana.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">HTML</span
+                ><span class="project-tag">PHP</span
+                ><span class="project-tag">MySQL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="section" style="padding-top: 0">
+        <div class="section-tag">KEAHLIAN TEKNIS</div>
+        <h2 class="section-title">My <span>Skills</span></h2>
+        <p class="section-desc">
+          Drag skill bubbles di bawah ini! Mereka juga bergerak sendiri. 🎯
+        </p>
+        <div class="skills-area" id="skillsArea"></div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="section" style="padding-top: 0">
+        <div class="section-tag">HUBUNGI SAYA</div>
+        <h2 class="section-title">Let's <span>Connect</span></h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-item scroll-reveal">
+              <div class="contact-item-icon">📧</div>
+              <div class="contact-item-text">
+                <h4>Email</h4>
+                <p>mirzatiji87@gmail.com</p>
+              </div>
+            </div>
+            <div
+              class="contact-item scroll-reveal"
+              style="transition-delay: 0.1s"
+            >
+              <div class="contact-item-icon">💬</div>
+              <div class="contact-item-text">
+                <h4>WhatsApp</h4>
+                <p>+62 895-2694-0434</p>
+              </div>
+            </div>
+            <div
+              class="contact-item scroll-reveal"
+              style="transition-delay: 0.2s"
+            >
+              <div class="contact-item-icon">🐙</div>
+              <div class="contact-item-text">
+                <h4>GitHub</h4>
+                <p>github.com/mirzatiji87-source</p>
+              </div>
+            </div>
+            <div
+              class="contact-item scroll-reveal"
+              style="transition-delay: 0.3s"
+            >
+              <div class="contact-item-icon">💼</div>
+              <div class="contact-item-text">
+                <h4>LinkedIn</h4>
+                <p>linkedin.com/in/mirzatiji87</p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form scroll-reveal">
+            <h3>Kirim Pesan</h3>
+            <div class="form-group">
+              <label>Nama</label
+              ><input type="text" id="contactName" placeholder="Nama kamu" />
+            </div>
+            <div class="form-group">
+              <label>Email</label
+              ><input
+                type="email"
+                id="contactEmail"
+                placeholder="email@example.com"
+              />
+            </div>
+            <div class="form-group">
+              <label>Pesan</label
+              ><textarea
+                id="contactMsg"
+                placeholder="Tulis pesanmu di sini..."
+              ></textarea>
+            </div>
+            <button
+              class="btn-primary"
+              style="width: 100%"
+              onclick="sendMessage()"
+            >
+              Kirim Pesan 🚀
+            </button>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <p>
+          © 2025 <span>EcoHouse</span> & Portfolio <span>Mirza</span> — Dibuat
+          dengan 💚
+        </p>
+      </footer>
+    </div>
+
+    <!-- ══ PAGE: PETA ══ -->
+    <div class="page" id="peta">
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+      />
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+      <div style="padding-top: 5rem"></div>
+      <div class="section">
+        <div class="section-tag">PETA INTERAKTIF</div>
+        <h2 class="section-title">Lokasi <span>EcoHouse</span> Indonesia</h2>
+        <p class="section-desc">
+          Temukan lokasi proyek rumah dari limbah plastik yang sudah dibangun
+          dan sedang dalam pengembangan di seluruh Indonesia.
+        </p>
+        <div class="map-legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #4caf6e"></div>
+            Sudah Dibangun
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #ff9800"></div>
+            Dalam Proses
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #2196f3"></div>
+            Rencana
+          </div>
+        </div>
+        <div id="map-leaflet"></div>
+        <div class="map-popup-list" id="mapLocList"></div>
+      </div>
+      <footer>
+        <p>
+          © 2025 <span>EcoHouse</span> —
+          <span>Sampah hari ini, rumah untuk masa depan.</span>
+        </p>
+      </footer>
+    </div>
+
+    <!-- ══ PAGE: BLOG ══ -->
+    <div class="page" id="blog">
+      <div style="padding-top: 5rem"></div>
+      <div id="blogListView" class="blog-list-view">
+        <div class="section">
+          <div class="section-tag">BLOG & ARTIKEL</div>
+          <h2 class="section-title">Insights & <span>Edukasi</span></h2>
+          <div class="blog-search">
+            <input
+              type="text"
+              id="blogSearchInput"
+              placeholder="🔍 Cari artikel..."
+              oninput="filterBlog()"
+            />
+          </div>
+          <div class="blog-filter">
+            <button
+              class="filter-btn active"
+              onclick="filterByTag('all', this)"
+            >
+              Semua
+            </button>
+            <button
+              class="filter-btn"
+              onclick="filterByTag('lingkungan', this)"
+            >
+              🌿 Lingkungan
+            </button>
+            <button class="filter-btn" onclick="filterByTag('material', this)">
+              🧱 Material
+            </button>
+            <button class="filter-btn" onclick="filterByTag('inovasi', this)">
+              💡 Inovasi
+            </button>
+            <button class="filter-btn" onclick="filterByTag('kesehatan', this)">
+              🏥 Kesehatan
+            </button>
+          </div>
+          <div class="blog-grid" id="blogGrid"></div>
+        </div>
+      </div>
+      <div id="blogDetailView" class="blog-detail">
+        <button class="blog-detail-back" onclick="closeBlogDetail()">
+          ← Kembali ke Blog
+        </button>
+        <div id="blogDetailContent"></div>
+      </div>
+      <footer>
+        <p>
+          © 2025 <span>EcoHouse</span> —
+          <span>Sampah hari ini, rumah untuk masa depan.</span>
+        </p>
+      </footer>
+    </div>
+
+    <!-- ══ LOGIN MODAL ══ -->
+    <div class="modal-overlay" id="loginModal">
+      <div class="modal modal-wrap">
+        <button class="modal-close" onclick="closeLogin()">×</button>
+        <h2>Selamat Datang 👋</h2>
+        <p>Login atau buat akun untuk akses penuh.</p>
+        <div class="form-tabs">
+          <button class="form-tab active" onclick="switchTab('login', this)">
+            Login
+          </button>
+          <button class="form-tab" onclick="switchTab('register', this)">
+            Register
+          </button>
+        </div>
+        <div id="msgBox" class="msg-box"></div>
+        <div id="loginForm">
+          <div class="form-group">
+            <label>EMAIL</label
+            ><input
+              type="email"
+              id="loginEmail"
+              placeholder="email@example.com"
+            />
+          </div>
+          <div class="form-group">
+            <label>PASSWORD</label
+            ><input type="password" id="loginPass" placeholder="••••••••" />
+          </div>
+          <button
+            class="btn-primary"
+            style="width: 100%; margin-top: 0.5rem"
+            id="loginSubmitBtn"
+            onclick="doLogin()"
+          >
+            Masuk →
+          </button>
+          <p
+            style="
+              font-size: 0.78rem;
+              color: var(--text-muted);
+              margin-top: 1rem;
+              text-align: center;
+            "
+          >
+            Belum punya akun? Klik tab Register di atas.<br />
+            <span style="color: var(--eco-bright)"
+              >✅ Data tersimpan permanen di Firebase</span
+            >
+          </p>
+        </div>
+        <div id="registerForm" style="display: none">
+          <div class="form-group">
+            <label>NAMA LENGKAP</label
+            ><input type="text" id="regName" placeholder="Nama kamu" />
+          </div>
+          <div class="form-group">
+            <label>EMAIL</label
+            ><input
+              type="email"
+              id="regEmail"
+              placeholder="email@example.com"
+            />
+          </div>
+          <div class="form-group">
+            <label>PASSWORD</label
+            ><input
+              type="password"
+              id="regPass"
+              placeholder="Minimal 6 karakter"
+            />
+          </div>
+          <div class="form-group">
+            <label>ROLE</label>
+            <select id="regRole">
+              <option value="viewer">👁️ Penonton (Viewer)</option>
+              <option value="admin">⚙️ Admin</option>
+            </select>
+          </div>
+          <button
+            class="btn-primary"
+            style="width: 100%; margin-top: 0.5rem"
+            id="registerSubmitBtn"
+            onclick="doRegister()"
+          >
+            Daftar Sekarang →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ PROJECT DETAIL MODAL -->
+    <div
+      class="project-modal-overlay"
+      id="projectModal"
+      onclick="closeProjectModal(event)"
+    >
+      <div class="project-modal-box">
+        <button class="project-modal-close" onclick="closeProjectModalBtn()">
+          ✕
+        </button>
+        <div class="project-modal-thumb" id="pmThumb"></div>
+        <div class="project-modal-body">
+          <div class="project-modal-tags" id="pmTags"></div>
+          <div class="project-modal-title" id="pmTitle"></div>
+          <div class="project-modal-desc" id="pmDesc"></div>
+          <div class="project-modal-features">
+            <h4>FITUR UTAMA</h4>
+            <ul id="pmFeatures"></ul>
+          </div>
+          <div class="project-modal-actions" id="pmActions"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DASHBOARD ══ -->
+    <div id="dashboard-page">
+      <div class="dash-header">
+        <div class="dash-logo">⚙️ Dashboard EcoHouse</div>
+        <div style="display: flex; gap: 1rem; align-items: center">
+          <div class="dash-user">
+            <div class="dash-avatar" id="dashAvatar">A</div>
+            <span id="dashName">Admin</span>
+            <span id="dashRoleBadge" class="role-badge role-admin">admin</span>
+          </div>
+          <button class="action-btn del" onclick="closeDashboard()">
+            ✕ Keluar
+          </button>
+        </div>
+      </div>
+      <div class="dash-body">
+        <div class="dash-sidebar">
+          <div
+            class="dash-nav-item active"
+            onclick="showDashSection('overview', this)"
+          >
+            <span>📊</span> Overview
+          </div>
+          <div class="dash-nav-item" onclick="showDashSection('konten', this)">
+            <span>📝</span> Kelola Konten
+          </div>
+          <div class="dash-nav-item" onclick="showDashSection('users', this)">
+            <span>👥</span> Pengguna
+          </div>
+          <div class="dash-nav-item" onclick="showDashSection('upload', this)">
+            <span>🖼️</span> Upload Media
+          </div>
+          <div
+            class="dash-nav-item"
+            onclick="showDashSection('settings', this)"
+          >
+            <span>⚙️</span> Pengaturan
+          </div>
+        </div>
+        <div class="dash-content">
+          <div class="dash-section active" id="dash-overview">
+            <div class="dash-title">📊 Overview</div>
+            <div class="dash-cards">
+              <div class="dash-card">
+                <div class="num" id="totalUsers">—</div>
+                <div class="lbl">Total Pengguna</div>
+              </div>
+              <div class="dash-card">
+                <div class="num">6</div>
+                <div class="lbl">Halaman Konten</div>
+              </div>
+              <div class="dash-card">
+                <div class="num">6</div>
+                <div class="lbl">Total Proyek</div>
+              </div>
+              <div class="dash-card">
+                <div class="num" id="totalViews">1.2K</div>
+                <div class="lbl">Total Views</div>
+              </div>
+            </div>
+            <div
+              style="
+                background: var(--card-bg);
+                border: 1px solid rgba(76, 175, 110, 0.12);
+                border-radius: 16px;
+                padding: 1.5rem;
+              "
+            >
+              <h3
+                style="
+                  color: var(--eco-white);
+                  margin-bottom: 1rem;
+                  font-size: 1rem;
+                "
+              >
+                🕐 Aktivitas Terbaru
+              </h3>
+              <div
+                id="activityLog"
+                style="display: flex; flex-direction: column; gap: 0.75rem"
+              ></div>
+            </div>
+          </div>
+          <div class="dash-section" id="dash-konten">
+            <div class="dash-title">📝 Kelola Konten</div>
+            <div class="dash-form">
+              <h3>Edit Konten Edukasi</h3>
+              <div class="form-group">
+                <label>JUDUL KONTEN</label
+                ><input
+                  type="text"
+                  id="contentTitle"
+                  value="Krisis Sampah Plastik Indonesia"
+                />
+              </div>
+              <div class="form-group">
+                <label>DESKRIPSI</label
+                ><textarea id="contentBody">
+Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
+                >
+              </div>
+              <div class="form-group">
+                <label>KATEGORI</label
+                ><select>
+                  <option>Edukasi</option>
+                  <option>Material</option>
+                  <option>Portfolio</option>
+                </select>
+              </div>
+              <button
+                class="btn-primary"
+                style="margin-top: 0.5rem"
+                onclick="saveContent()"
+              >
+                💾 Simpan Perubahan
+              </button>
+            </div>
+          </div>
+          <div class="dash-section" id="dash-users">
+            <div class="dash-title">👥 Manajemen Pengguna</div>
+            <div
+              style="
+                background: var(--card-bg);
+                border: 1px solid rgba(76, 175, 110, 0.12);
+                border-radius: 16px;
+                overflow: hidden;
+              "
+            >
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th>NAMA</th>
+                    <th>EMAIL</th>
+                    <th>ROLE</th>
+                    <th>STATUS</th>
+                    <th>AKSI</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTable">
+                  <tr>
+                    <td
+                      colspan="5"
+                      style="text-align: center; color: var(--text-muted)"
+                    >
+                      Loading data pengguna...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dash-section" id="dash-upload">
+            <div class="dash-title">🖼️ Upload Media</div>
+            <div class="dash-form">
+              <h3>Upload Gambar Rumah</h3>
+              <div
+                style="
+                  border: 2px dashed rgba(76, 175, 110, 0.3);
+                  border-radius: 12px;
+                  padding: 3rem;
+                  text-align: center;
+                  cursor: pointer;
+                  transition: 0.3s;
+                "
+                onmouseenter="this.style.borderColor = 'rgba(76,175,110,0.6)'"
+                onmouseleave="this.style.borderColor = 'rgba(76,175,110,0.3)'"
+                onclick="document.getElementById('fileInput').click()"
+              >
+                <div style="font-size: 3rem; margin-bottom: 1rem">📁</div>
+                <div style="color: var(--eco-bright); font-weight: 600">
+                  Klik untuk pilih file
+                </div>
+                <div
+                  style="
+                    font-size: 0.8rem;
+                    color: var(--text-muted);
+                    margin-top: 0.5rem;
+                  "
+                >
+                  JPG, PNG, WebP — Maks 5MB
+                </div>
+              </div>
+              <input
+                type="file"
+                id="fileInput"
+                style="display: none"
+                accept="image/*"
+                onchange="previewImage(this)"
+              />
+              <div id="previewArea" style="margin-top: 1rem"></div>
+            </div>
+          </div>
+          <div class="dash-section" id="dash-settings">
+            <div class="dash-title">⚙️ Pengaturan Website</div>
+            <div class="dash-form">
+              <h3>Informasi Umum</h3>
+              <div class="form-group">
+                <label>NAMA WEBSITE</label
+                ><input type="text" value="EcoHouse – Rumah Masa Depan" />
+              </div>
+              <div class="form-group">
+                <label>TAGLINE</label
+                ><input
+                  type="text"
+                  value="Sampah hari ini, rumah untuk masa depan."
+                />
+              </div>
+              <div class="form-group">
+                <label>EMAIL KONTAK</label
+                ><input type="email" value="info@ecohouse.id" />
+              </div>
+              <button
+                class="btn-primary"
+                style="margin-top: 0.5rem"
+                onclick="saveSettings()"
+              >
+                💾 Simpan Pengaturan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+      <span id="toastIcon">✅</span><span id="toastMsg">Berhasil!</span>
+    </div>
+
+    <script>
+      // ════════════════════════════════════════
+      // PROJECT DATA
+      // ════════════════════════════════════════
+      const projectsData = [
+        {
+          emoji: "🌿",
+          bg: "linear-gradient(135deg,rgba(76,175,110,0.3),rgba(45,122,62,0.15))",
+          title: "EcoHouse Website",
+          tags: ["HTML", "CSS", "JavaScript", "Three.js", "Firebase"],
+          desc: "Website edukasi tentang rumah dari limbah plastik dengan visualisasi 3D interaktif menggunakan Three.js. Dilengkapi sistem login Firebase multi-role (Admin & Viewer), dashboard admin lengkap, peta interaktif, blog dengan filter & search, serta dark/light mode.",
+          features: [
+            "Visualisasi rumah 3D interaktif (drag, zoom, auto-rotate)",
+            "Sistem login & register dengan Firebase Auth (data permanen)",
+            "Dashboard admin: manajemen konten, user, upload media",
+            "Peta Leaflet.js dengan 8 lokasi EcoHouse Indonesia",
+            "Blog artikel dengan search, filter kategori & halaman detail",
+            "Dark/Light mode toggle",
+            "Skill bubbles draggable & floating animasi",
+            "Fully responsive untuk mobile & desktop",
+          ],
+          link: "#",
+          github: "https://github.com/mirzatiji87-source",
+        },
+        {
+          emoji: "🛒",
+          bg: "linear-gradient(135deg,rgba(33,150,243,0.3),rgba(13,71,161,0.15))",
+          title: "Toko Online UMKM",
+          tags: ["PHP", "MySQL", "Bootstrap", "jQuery", "WhatsApp API"],
+          desc: "Platform e-commerce sederhana yang dirancang khusus untuk UMKM lokal.",
+          features: [
+            "Katalog produk dengan kategori & filter harga",
+            "Keranjang belanja dengan update real-time",
+            "WhatsApp checkout — pesan langsung ke penjual",
+            "Panel admin untuk kelola produk & pesanan",
+            "Desain mobile-first & responsif",
+          ],
+          link: "#",
+          github: "https://github.com/mirzatiji87-source",
+        },
+        {
+          emoji: "📊",
+          bg: "linear-gradient(135deg,rgba(255,152,0,0.3),rgba(230,81,0,0.15))",
+          title: "Dashboard Siswa",
+          tags: ["PHP", "Chart.js", "MySQL", "Bootstrap", "AJAX"],
+          desc: "Sistem manajemen akademik berbasis web untuk guru mencatat nilai & absensi siswa.",
+          features: [
+            "Input nilai & absensi dengan validasi otomatis",
+            "Grafik performa siswa per semester (Chart.js)",
+            "Laporan PDF otomatis untuk orang tua",
+            "Export data ke Excel & PDF",
+            "Multi-role: Admin, Guru, Wali Murid",
+          ],
+          link: "#",
+          github: "https://github.com/mirzatiji87-source",
+        },
+        {
+          emoji: "🎵",
+          bg: "linear-gradient(135deg,rgba(156,39,176,0.3),rgba(74,20,140,0.15))",
+          title: "Music Player App",
+          tags: ["JavaScript", "Web Audio API", "CSS", "Canvas"],
+          desc: "Aplikasi pemutar musik berbasis web dengan antarmuka modern, pure vanilla JS.",
+          features: [
+            "Visualizer audio berbasis Canvas API real-time",
+            "Playlist management: tambah, hapus, reorder lagu",
+            "Equalizer 5-band yang bisa dikustomisasi",
+            "Mode shuffle, repeat, & crossfade",
+            "Support drag & drop file audio",
+          ],
+          link: "#",
+          github: "https://github.com/mirzatiji87-source",
+        },
+        {
+          emoji: "🗺️",
+          bg: "linear-gradient(135deg,rgba(0,150,136,0.3),rgba(0,77,64,0.15))",
+          title: "Peta Wisata Lokal",
+          tags: ["Leaflet.js", "PHP", "MySQL", "API", "CSS"],
+          desc: "Web app peta interaktif untuk menemukan destinasi wisata tersembunyi di Jawa Tengah.",
+          features: [
+            "Peta interaktif Leaflet.js dengan 50+ lokasi wisata",
+            "Filter berdasarkan kategori: alam, kuliner, budaya",
+            "Sistem ulasan & rating dari komunitas",
+            "Upload foto oleh pengguna terdaftar",
+            "Geolocation untuk temukan wisata terdekat",
+          ],
+          link: "#",
+          github: "https://github.com/mirzatiji87-source",
+        },
+        {
+          emoji: "❤️",
+          bg: "linear-gradient(135deg,rgba(244,67,54,0.3),rgba(183,28,28,0.15))",
+          title: "Donasi Platform",
+          tags: ["HTML", "PHP", "MySQL", "Midtrans", "Chart.js"],
+          desc: "Platform crowdfunding untuk kampanye sosial dan lingkungan dengan integrasi payment gateway.",
+          features: [
+            "Progress bar donasi real-time per kampanye",
+            "Integrasi payment gateway Midtrans",
+            "Laporan penggunaan dana yang transparan & publik",
+            "Sistem verifikasi kampanye oleh admin",
+            "Notifikasi email otomatis ke donatur",
+          ],
+          link: "#",
+          github: "https://github.com/mirzatiji87-source",
+        },
+      ];
+
+      function openProject(index) {
+        const p = projectsData[index];
+        if (!p) return;
+        document.getElementById("pmThumb").style.background = p.bg;
+        document.getElementById("pmThumb").innerHTML =
+          `<span style="font-size:5rem;position:relative;z-index:1">${p.emoji}</span>`;
+        document.getElementById("pmTitle").textContent = p.title;
+        document.getElementById("pmDesc").textContent = p.desc;
+        document.getElementById("pmTags").innerHTML = p.tags
+          .map((t) => `<span class="project-modal-tag">${t}</span>`)
+          .join("");
+        document.getElementById("pmFeatures").innerHTML = p.features
+          .map((f) => `<li>${f}</li>`)
+          .join("");
+        document.getElementById("pmActions").innerHTML =
+          `<button class="btn-primary" onclick="showToast('Demo sedang dalam pengembangan 🚀')">🔗 Live Demo</button><a class="btn-secondary" href="${p.github}" target="_blank" style="display:inline-flex;align-items:center;gap:.5rem;text-decoration:none">🐙 GitHub</a>`;
+        document.getElementById("projectModal").classList.add("show");
+        document.body.style.overflow = "hidden";
+      }
+      function closeProjectModal(e) {
+        if (e.target === document.getElementById("projectModal"))
+          closeProjectModalBtn();
+      }
+      function closeProjectModalBtn() {
+        document.getElementById("projectModal").classList.remove("show");
+        document.body.style.overflow = "";
+      }
+
+      // ════════════════════════════════════════
+      // ✅ FIREBASE AUTH FUNCTIONS
+      // ════════════════════════════════════════
+      let currentUser = null;
+      let activities = [];
+
+      // UI update setelah login (dipanggil dari onAuthStateChanged)
+      function updateUIAfterLogin(userData) {
+        currentUser = userData;
+        document.getElementById("loginBtn").style.display = "none";
+        document.getElementById("logoutBtn").style.display = "inline-block";
+        if (userData.role === "admin") {
+          document.getElementById("dashBtn").style.display = "inline-block";
+        } else {
+          document.getElementById("dashBtn").style.display = "none";
+        }
+        showToast(`Selamat datang, ${userData.name}! 🎉`);
+      }
+
+      function updateUIAfterLogout() {
+        currentUser = null;
+        document.getElementById("loginBtn").style.display = "inline-block";
+        document.getElementById("logoutBtn").style.display = "none";
+        document.getElementById("dashBtn").style.display = "none";
+      }
+
+      function openLogin() {
+        document.getElementById("loginModal").classList.add("show");
+      }
+      function closeLogin() {
+        document.getElementById("loginModal").classList.remove("show");
+        clearMsg();
+      }
+      function switchTab(tab, btn) {
+        document
+          .querySelectorAll(".form-tab")
+          .forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("loginForm").style.display =
+          tab === "login" ? "block" : "none";
+        document.getElementById("registerForm").style.display =
+          tab === "register" ? "block" : "none";
+        clearMsg();
+      }
+      function showMsg(text, type = "success") {
+        const m = document.getElementById("msgBox");
+        m.textContent = text;
+        m.className = `msg-box ${type}`;
+        m.style.display = "block";
+      }
+      function clearMsg() {
+        const m = document.getElementById("msgBox");
+        m.style.display = "none";
+        m.textContent = "";
+      }
+
+      async function doLogin() {
+        const email = document.getElementById("loginEmail").value.trim();
+        const pass = document.getElementById("loginPass").value;
+        if (!email || !pass) {
+          showMsg("Email dan password wajib diisi!", "error");
+          return;
+        }
+        const btn = document.getElementById("loginSubmitBtn");
+        btn.innerHTML = "Masuk <span class='firebase-loading'></span>";
+        btn.disabled = true;
+        try {
+          await window._fbSignIn(window._fbAuth, email, pass);
+          closeLogin();
+          addActivity(`Login berhasil: ${email}`);
+        } catch (err) {
+          let msg = "Login gagal!";
+          if (
+            err.code === "auth/user-not-found" ||
+            err.code === "auth/wrong-password" ||
+            err.code === "auth/invalid-credential"
+          )
+            msg = "Email atau password salah!";
+          else if (err.code === "auth/too-many-requests")
+            msg = "Terlalu banyak percobaan. Coba lagi nanti.";
+          showMsg(msg, "error");
+        } finally {
+          btn.innerHTML = "Masuk →";
+          btn.disabled = false;
+        }
+      }
+
+      async function doRegister() {
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const pass = document.getElementById("regPass").value;
+        const role = document.getElementById("regRole").value;
+        if (!name || !email || !pass) {
+          showMsg("Semua field wajib diisi!", "error");
+          return;
+        }
+        if (pass.length < 6) {
+          showMsg("Password minimal 6 karakter!", "error");
+          return;
+        }
+        const btn = document.getElementById("registerSubmitBtn");
+        btn.innerHTML = "Mendaftar <span class='firebase-loading'></span>";
+        btn.disabled = true;
+        try {
+          const cred = await window._fbCreateUser(window._fbAuth, email, pass);
+          // Simpan data user ke Realtime Database
+          await window._fbSet(
+            window._fbRef(window._fbDb, "users/" + cred.user.uid),
+            {
+              name,
+              email,
+              role,
+              createdAt: new Date().toISOString(),
+            },
+          );
+          addActivity(`User baru terdaftar: ${name} (${role})`);
+          showMsg("Akun berhasil dibuat! ✅", "success");
+          closeLogin();
+        } catch (err) {
+          let msg = "Registrasi gagal!";
+          if (err.code === "auth/email-already-in-use")
+            msg = "Email sudah terdaftar!";
+          else if (err.code === "auth/invalid-email")
+            msg = "Format email tidak valid!";
+          showMsg(msg, "error");
+        } finally {
+          btn.innerHTML = "Daftar Sekarang →";
+          btn.disabled = false;
+        }
+      }
+
+      async function doLogout() {
+        await window._fbSignOut(window._fbAuth);
+        showToast("Berhasil logout. Sampai jumpa! 👋");
+        addActivity("User logout");
+      }
+
+      // ════════════════════════════════════════
+      // DASHBOARD
+      // ════════════════════════════════════════
+      function openDashboard() {
+        if (!currentUser || currentUser.role !== "admin") {
+          showToast("Hanya admin yang bisa akses dashboard!", "⚠️");
+          return;
+        }
+        document.getElementById("dashAvatar").textContent = currentUser.name
+          .charAt(0)
+          .toUpperCase();
+        document.getElementById("dashName").textContent = currentUser.name;
+        document.getElementById("dashRoleBadge").textContent = currentUser.role;
+        document.getElementById("dashRoleBadge").className =
+          "role-badge role-admin";
+        loadUsersFromFirebase();
+        renderActivities();
+        document.getElementById("dashboard-page").classList.add("show");
+      }
+      function closeDashboard() {
+        document.getElementById("dashboard-page").classList.remove("show");
+      }
+      function showDashSection(id, el) {
+        document
+          .querySelectorAll(".dash-section")
+          .forEach((s) => s.classList.remove("active"));
+        document
+          .querySelectorAll(".dash-nav-item")
+          .forEach((n) => n.classList.remove("active"));
+        document.getElementById("dash-" + id).classList.add("active");
+        el.classList.add("active");
+        if (id === "users") loadUsersFromFirebase();
+      }
+
+      async function loadUsersFromFirebase() {
+        const tbody = document.getElementById("usersTable");
+        tbody.innerHTML =
+          "<tr><td colspan='5' style='text-align:center;color:var(--text-muted)'>Loading... ⏳</td></tr>";
+        try {
+          const snap = await window._fbGet(
+            window._fbRef(window._fbDb, "users"),
+          );
+          if (snap.exists()) {
+            const users = snap.val();
+            const entries = Object.entries(users);
+            document.getElementById("totalUsers").textContent = entries.length;
+            tbody.innerHTML = entries
+              .map(
+                ([uid, u]) => `
+              <tr>
+                <td>${u.name}</td>
+                <td>${u.email}</td>
+                <td><span class="role-badge ${u.role === "admin" ? "role-admin" : "role-viewer"}">${u.role}</span></td>
+                <td><span style="color:#4caf6e;font-size:.8rem">● Aktif</span></td>
+                <td><button class="action-btn" onclick="showToast('Edit: ${u.name}','✏️')">Edit</button></td>
+              </tr>
+            `,
+              )
+              .join("");
+          } else {
+            tbody.innerHTML =
+              "<tr><td colspan='5' style='text-align:center;color:var(--text-muted)'>Belum ada pengguna terdaftar.</td></tr>";
+            document.getElementById("totalUsers").textContent = "0";
+          }
+        } catch (e) {
+          tbody.innerHTML =
+            "<tr><td colspan='5' style='text-align:center;color:#f88'>Gagal memuat data.</td></tr>";
+        }
+      }
+
+      function saveContent() {
+        addActivity(
+          `Konten diperbarui: "${document.getElementById("contentTitle").value}"`,
+        );
+        showToast("Konten berhasil disimpan! 💾");
+      }
+      function saveSettings() {
+        addActivity("Pengaturan website diperbarui");
+        showToast("Pengaturan tersimpan! ⚙️");
+      }
+      function previewImage(input) {
+        const file = input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          document.getElementById("previewArea").innerHTML =
+            `<img src="${e.target.result}" style="max-width:100%;border-radius:10px;border:1px solid rgba(76,175,110,.2)"><p style="font-size:.8rem;color:var(--eco-bright);margin-top:.5rem">✅ ${file.name} siap diupload</p>`;
+        };
+        reader.readAsDataURL(file);
+        addActivity(`Media diupload: ${file.name}`);
+        showToast("Gambar berhasil dipilih! 🖼️");
+      }
+      function addActivity(text) {
+        activities.unshift({
+          text,
+          time: new Date().toLocaleTimeString("id-ID"),
+        });
+        activities = activities.slice(0, 8);
+      }
+      function renderActivities() {
+        const log = document.getElementById("activityLog");
+        log.innerHTML = activities.length
+          ? activities
+              .map(
+                (a) =>
+                  `<div style="display:flex;justify-content:space-between;align-items:center;font-size:.85rem;padding:.5rem .75rem;border-radius:8px;background:rgba(76,175,110,0.05)"><span style="color:var(--eco-glow)">🟢 ${a.text}</span><span style="color:var(--text-muted);font-size:.75rem">${a.time}</span></div>`,
+              )
+              .join("")
+          : "<div style='color:var(--text-muted);font-size:.85rem'>Belum ada aktivitas.</div>";
+      }
+
+      // TOAST
+      let toastTimer = null;
+      function showToast(msg, icon = "✅") {
+        const t = document.getElementById("toast");
+        document.getElementById("toastIcon").textContent = icon;
+        document.getElementById("toastMsg").textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 3000);
+      }
+      function sendMessage() {
+        showToast("Pesan terkirim! Mirza akan segera membalas. 🚀");
+      }
+
+      // NAV & PAGE
+      function showPage(id) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        document.getElementById("navLinks").classList.remove("open");
+        window.scrollTo(0, 0);
+        if (id === "rumah3d") setTimeout(initThree, 200);
+        if (id === "portfolio") setTimeout(initSkills, 200);
+        if (id === "peta") setTimeout(initMap, 400);
+        if (id === "blog") {
+          renderBlog(blogPosts);
+          document.getElementById("blogDetailView").classList.remove("show");
+          document.getElementById("blogListView").classList.remove("hidden");
+        }
+      }
+      function toggleNav() {
+        document.getElementById("navLinks").classList.toggle("open");
+      }
+
+      // ESC key
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeProjectModalBtn();
+          closeLogin();
+        }
+      });
+
+      // DARK/LIGHT
+      let isDark = true;
+      function toggleTheme() {
+        isDark = !isDark;
+        document.body.classList.toggle("light-mode", !isDark);
+        document.getElementById("themeToggle").textContent = isDark
+          ? "🌙"
+          : "☀️";
+        showToast(isDark ? "Dark mode aktif 🌙" : "Light mode aktif ☀️");
+      }
+
+      // THREE.JS
+      let threeScene = null,
+        threeCamera = null,
+        threeRenderer = null,
+        autoRotate = false,
+        houseGroup = null;
+      function initThree() {
+        const container = document.getElementById("three-canvas");
+        if (!container || threeRenderer) return;
+        const W = container.clientWidth,
+          H = container.clientHeight;
+        threeScene = new THREE.Scene();
+        threeScene.background = new THREE.Color(0x0d2015);
+        threeScene.fog = new THREE.FogExp2(0x0d2015, 0.02);
+        threeCamera = new THREE.PerspectiveCamera(45, W / H, 0.1, 200);
+        threeCamera.position.set(10, 8, 14);
+        threeCamera.lookAt(0, 2, 0);
+        threeRenderer = new THREE.WebGLRenderer({ antialias: true });
+        threeRenderer.setSize(W, H);
+        threeRenderer.shadowMap.enabled = true;
+        threeRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.appendChild(threeRenderer.domElement);
+        threeScene.add(new THREE.AmbientLight(0x8bc34a, 0.4));
+        const dl = new THREE.DirectionalLight(0xffffff, 1.2);
+        dl.position.set(10, 20, 10);
+        dl.castShadow = true;
+        threeScene.add(dl);
+        const pl = new THREE.PointLight(0x4caf6e, 1.5, 40);
+        pl.position.set(-5, 8, -5);
+        threeScene.add(pl);
+        const g = new THREE.Mesh(
+          new THREE.PlaneGeometry(40, 40),
+          new THREE.MeshLambertMaterial({ color: 0x1a3a20 }),
+        );
+        g.rotation.x = -Math.PI / 2;
+        g.receiveShadow = true;
+        threeScene.add(g);
+        threeScene.add(new THREE.GridHelper(40, 40, 0x2d7a3e, 0x1a3a20));
+        buildHouse();
+        addTrees();
+        addParticles();
+        setupMouseOrbit(container);
+        animateThree();
+      }
+      function buildHouse() {
+        houseGroup = new THREE.Group();
+        const mat = (c) => new THREE.MeshLambertMaterial({ color: c });
+        const wallMat = mat(0x4caf6e),
+          roofMat = mat(0x1a3a20),
+          doorMat = mat(0x8b5e3c),
+          winMat = mat(0x87ceeb),
+          foundMat = mat(0x2d5a20),
+          chinMat = mat(0x555555);
+        const found = new THREE.Mesh(
+          new THREE.BoxGeometry(8.4, 0.4, 6.4),
+          foundMat,
+        );
+        found.position.set(0, 0.2, 0);
+        found.castShadow = true;
+        houseGroup.add(found);
+        [
+          { s: [8, 3, 0.2], p: [0, 1.9, -3] },
+          { s: [8, 3, 0.2], p: [0, 1.9, 3] },
+          { s: [0.2, 3, 6], p: [-4, 1.9, 0] },
+          { s: [0.2, 3, 6], p: [4, 1.9, 0] },
+        ].forEach((w) => {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(...w.s), wallMat);
+          m.position.set(...w.p);
+          m.castShadow = true;
+          houseGroup.add(m);
+        });
+        const rs = new THREE.Shape();
+        rs.moveTo(-4.5, 0);
+        rs.lineTo(4.5, 0);
+        rs.lineTo(0, 2.8);
+        rs.closePath();
+        const roof = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(rs, { depth: 6.5, bevelEnabled: false }),
+          roofMat,
+        );
+        roof.position.set(0, 3.4, -3.25);
+        roof.castShadow = true;
+        houseGroup.add(roof);
+        const chin = new THREE.Mesh(
+          new THREE.BoxGeometry(0.8, 1.5, 0.8),
+          chinMat,
+        );
+        chin.position.set(1.5, 5.5, 0);
+        houseGroup.add(chin);
+        const door = new THREE.Mesh(
+          new THREE.BoxGeometry(1, 1.6, 0.1),
+          doorMat,
+        );
+        door.position.set(0, 1.1, 3.05);
+        houseGroup.add(door);
+        [
+          [0, 1.9, 3.05],
+          [-2.5, 1.8, 3.05],
+          [2.5, 1.8, 3.05],
+          [-2.5, 1.8, -3.05],
+          [2.5, 1.8, -3.05],
+          [-4.05, 1.8, 0],
+          [4.05, 1.8, 0],
+        ].forEach(([x, y, z], i) => {
+          if (i === 0) return;
+          const side = Math.abs(z) < 0.1;
+          const w = new THREE.Mesh(
+            new THREE.BoxGeometry(side ? 0.1 : 1, 1, side ? 1 : 0.1),
+            winMat,
+          );
+          w.position.set(x, y, z);
+          houseGroup.add(w);
+        });
+        houseGroup.position.y = 0.4;
+        threeScene.add(houseGroup);
+      }
+      function addTrees() {
+        const tm = new THREE.MeshLambertMaterial({ color: 0x5d3a1a }),
+          lm = new THREE.MeshLambertMaterial({ color: 0x2d7a3e });
+        [
+          [-7, 0, 2],
+          [-8, 0, -2],
+          [7, 0, 3],
+          [8, 0, -1],
+          [-6, 0, -5],
+          [6, 0, -4],
+        ].forEach(([x, , z]) => {
+          const h = 2 + Math.random() * 2;
+          const tr = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.15, 0.2, h, 6),
+            tm,
+          );
+          tr.position.set(x, h / 2, z);
+          threeScene.add(tr);
+          const lv = new THREE.Mesh(new THREE.ConeGeometry(1.2, 2, 8), lm);
+          lv.position.set(x, h + 1, z);
+          threeScene.add(lv);
+        });
+      }
+      function addParticles() {
+        const geo = new THREE.BufferGeometry();
+        const pos = new Float32Array(600);
+        for (let i = 0; i < 600; i++) pos[i] = (Math.random() - 0.5) * 40;
+        geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        threeScene.add(
+          new THREE.Points(
+            geo,
+            new THREE.PointsMaterial({
+              color: 0x8bc34a,
+              size: 0.1,
+              transparent: true,
+              opacity: 0.5,
+            }),
+          ),
+        );
+      }
+      let isDragging = false,
+        prevX = 0,
+        prevY = 0,
+        sphericalTheta = 0.8,
+        sphericalPhi = 0.9,
+        sphericalR = 18;
+      function setupMouseOrbit(c) {
+        c.addEventListener("mousedown", (e) => {
+          isDragging = true;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+        window.addEventListener("mouseup", () => (isDragging = false));
+        window.addEventListener("mousemove", (e) => {
+          if (!isDragging) return;
+          sphericalTheta -= (e.clientX - prevX) * 0.01;
+          sphericalPhi = Math.max(
+            0.2,
+            Math.min(Math.PI / 2, sphericalPhi - (e.clientY - prevY) * 0.01),
+          );
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+        c.addEventListener("wheel", (e) => {
+          sphericalR = Math.max(6, Math.min(35, sphericalR + e.deltaY * 0.05));
+        });
+        let lTX = 0,
+          lTY = 0;
+        c.addEventListener("touchstart", (e) => {
+          lTX = e.touches[0].clientX;
+          lTY = e.touches[0].clientY;
+        });
+        c.addEventListener(
+          "touchmove",
+          (e) => {
+            sphericalTheta -= (e.touches[0].clientX - lTX) * 0.01;
+            sphericalPhi = Math.max(
+              0.2,
+              Math.min(
+                Math.PI / 2,
+                sphericalPhi - (e.touches[0].clientY - lTY) * 0.01,
+              ),
+            );
+            lTX = e.touches[0].clientX;
+            lTY = e.touches[0].clientY;
+            e.preventDefault();
+          },
+          { passive: false },
+        );
+      }
+      function animateThree() {
+        requestAnimationFrame(animateThree);
+        if (autoRotate) sphericalTheta += 0.008;
+        const x =
+            sphericalR * Math.sin(sphericalPhi) * Math.sin(sphericalTheta),
+          y = sphericalR * Math.cos(sphericalPhi),
+          z = sphericalR * Math.sin(sphericalPhi) * Math.cos(sphericalTheta);
+        threeCamera.position.set(x, y + 2, z);
+        threeCamera.lookAt(0, 2, 0);
+        threeRenderer.render(threeScene, threeCamera);
+      }
+      function setView(v, btn) {
+        document
+          .querySelectorAll(".ctrl-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const views = {
+          default: { t: 0.8, p: 0.85, r: 18 },
+          top: { t: 0, p: 0.2, r: 22 },
+          side: { t: Math.PI / 2, p: 0.7, r: 16 },
+          front: { t: 0, p: 0.8, r: 16 },
+        };
+        const c = views[v] || views.default;
+        sphericalTheta = c.t;
+        sphericalPhi = c.p;
+        sphericalR = c.r;
+      }
+      function toggleAutoRotate(btn) {
+        autoRotate = !autoRotate;
+        btn.classList.toggle("active", autoRotate);
+      }
+      function resetCamera() {
+        sphericalTheta = 0.8;
+        sphericalPhi = 0.9;
+        sphericalR = 18;
+      }
+
+      // SKILLS
+      const skillsData = [
+        { name: "HTML", icon: "🌐", pct: "95%", dur: "3.5s", delay: "0s" },
+        { name: "CSS", icon: "🎨", pct: "90%", dur: "4.2s", delay: "0.5s" },
+        {
+          name: "JavaScript",
+          icon: "⚡",
+          pct: "85%",
+          dur: "3.8s",
+          delay: "1s",
+        },
+        { name: "PHP", icon: "🐘", pct: "78%", dur: "4.5s", delay: "0.8s" },
+        { name: "MySQL", icon: "🗄️", pct: "75%", dur: "3.2s", delay: "1.5s" },
+        {
+          name: "Three.js",
+          icon: "🎲",
+          pct: "65%",
+          dur: "4.8s",
+          delay: "0.3s",
+        },
+        {
+          name: "Firebase",
+          icon: "🔥",
+          pct: "70%",
+          dur: "3.6s",
+          delay: "1.2s",
+        },
+        { name: "Bootstrap", icon: "📱", pct: "88%", dur: "4s", delay: "0.7s" },
+      ];
+      function initSkills() {
+        const area = document.getElementById("skillsArea");
+        if (!area || area.children.length > 0) return;
+        const aW = area.clientWidth || 700,
+          aH = area.clientHeight || 320;
+        skillsData.forEach((s) => {
+          const el = document.createElement("div");
+          el.className = "skill-bubble";
+          el.style.cssText = `--dur:${s.dur};--delay:${s.delay};left:${Math.random() * (aW - 110)}px;top:${Math.random() * (aH - 90)}px;`;
+          el.innerHTML = `<span class="skill-icon">${s.icon}</span><span class="skill-name">${s.name}</span><span class="skill-pct">${s.pct}</span>`;
+          makeDraggable(el, area);
+          area.appendChild(el);
+        });
+      }
+      function makeDraggable(el, container) {
+        let ox,
+          oy,
+          dragging = false;
+        el.addEventListener("mousedown", (e) => {
+          dragging = true;
+          el.style.animation = "none";
+          const r = el.getBoundingClientRect(),
+            cr = container.getBoundingClientRect();
+          ox = e.clientX - r.left;
+          oy = e.clientY - r.top;
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (!dragging) return;
+          const cr = container.getBoundingClientRect();
+          let nx = e.clientX - cr.left - ox,
+            ny = e.clientY - cr.top - oy;
+          nx = Math.max(0, Math.min(cr.width - el.offsetWidth, nx));
+          ny = Math.max(0, Math.min(cr.height - el.offsetHeight, ny));
+          el.style.left = nx + "px";
+          el.style.top = ny + "px";
+        });
+        window.addEventListener("mouseup", () => {
+          if (dragging) {
+            dragging = false;
+            el.style.animation = "";
+          }
+        });
+      }
+
+      // SCROLL REVEAL
+      const observer = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          }),
+        { threshold: 0.15 },
+      );
+      function observeAll() {
+        document
+          .querySelectorAll(".scroll-reveal")
+          .forEach((el) => observer.observe(el));
+      }
+      observeAll();
+      new MutationObserver(observeAll).observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+
+      // MAP
+      let mapInstance = null;
+      const mapLocations = [
+        {
+          lat: -6.2088,
+          lng: 106.8456,
+          title: "EcoHouse Jakarta Selatan",
+          desc: "Rumah percontohan pertama dari 14.000 botol PET. Dihuni sejak 2023.",
+          tag: "Sudah Dibangun",
+          color: "#4caf6e",
+        },
+        {
+          lat: -7.2504,
+          lng: 112.7688,
+          title: "Komunitas EcoHouse Surabaya",
+          desc: "Kluster 5 unit rumah plastik di kawasan Gubeng.",
+          tag: "Sudah Dibangun",
+          color: "#4caf6e",
+        },
+        {
+          lat: -6.9175,
+          lng: 107.6191,
+          title: "EcoHouse Bandung Pilot",
+          desc: "Proyek kolaborasi dengan ITB, saat ini dalam tahap konstruksi aktif.",
+          tag: "Dalam Proses",
+          color: "#ff9800",
+        },
+        {
+          lat: -7.7956,
+          lng: 110.3695,
+          title: "Rumah Hijau Yogyakarta",
+          desc: "Program sosial bersama Dinas Perumahan DIY.",
+          tag: "Dalam Proses",
+          color: "#ff9800",
+        },
+        {
+          lat: -8.65,
+          lng: 115.2167,
+          title: "EcoHouse Bali Eco Village",
+          desc: "Konsep eco-village wisata dengan seluruh bangunan dari bahan daur ulang.",
+          tag: "Rencana",
+          color: "#2196f3",
+        },
+        {
+          lat: -5.1477,
+          lng: 119.4327,
+          title: "EcoHouse Makassar",
+          desc: "Proyek perumahan sosial di kawasan pesisir.",
+          tag: "Dalam Proses",
+          color: "#ff9800",
+        },
+        {
+          lat: -3.7928,
+          lng: 102.2608,
+          title: "Pilot Project Bengkulu",
+          desc: "Kolaborasi dengan komunitas bank sampah lokal.",
+          tag: "Rencana",
+          color: "#2196f3",
+        },
+        {
+          lat: 1.4748,
+          lng: 124.8421,
+          title: "EcoHouse Manado",
+          desc: "Pengolahan sampah plastik wisata bahari menjadi material bangunan.",
+          tag: "Rencana",
+          color: "#2196f3",
+        },
+      ];
+      function initMap() {
+        const container = document.getElementById("map-leaflet");
+        if (!container || mapInstance) return;
+        if (typeof L === "undefined") {
+          setTimeout(initMap, 500);
+          return;
+        }
+        mapInstance = L.map("map-leaflet").setView([-2.5, 118], 5);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "© OpenStreetMap",
+          maxZoom: 18,
+        }).addTo(mapInstance);
+        mapLocations.forEach((loc) => {
+          const icon = L.divIcon({
+            className: "",
+            html: `<div style="width:18px;height:18px;border-radius:50%;background:${loc.color};border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.4)"></div>`,
+            iconSize: [18, 18],
+            iconAnchor: [9, 9],
+          });
+          L.marker([loc.lat, loc.lng], { icon })
+            .addTo(mapInstance)
+            .bindPopup(
+              `<div style="font-family:'DM Sans',sans-serif;min-width:200px"><div style="font-weight:700;font-size:1rem;margin-bottom:.4rem">${loc.title}</div><div style="font-size:.82rem;color:#555;line-height:1.5;margin-bottom:.5rem">${loc.desc}</div><span style="font-size:.72rem;background:${loc.color}22;color:${loc.color};padding:.2rem .6rem;border-radius:10px;font-weight:600">${loc.tag}</span></div>`,
+            );
+        });
+        const list = document.getElementById("mapLocList");
+        if (list) {
+          list.innerHTML = mapLocations
+            .map(
+              (loc) =>
+                `<div class="map-loc-card scroll-reveal" onclick="mapInstance.flyTo([${loc.lat},${loc.lng}],12)"><h4>${loc.title}</h4><p>${loc.desc}</p><span class="loc-tag" style="color:${loc.color};background:${loc.color}18">${loc.tag}</span></div>`,
+            )
+            .join("");
+          setTimeout(observeAll, 100);
+        }
+      }
+
+      // BLOG
+      const blogPosts = [
+        {
+          id: 1,
+          tag: "lingkungan",
+          cat: "🌿 Lingkungan",
+          date: "15 Mar 2025",
+          emoji: "🌊",
+          color: "rgba(33,150,243,0.2)",
+          title: "Darurat Plastik: Mengapa Laut Indonesia Terancam?",
+          excerpt:
+            "Setiap tahun, jutaan ton plastik berakhir di lautan kita. Bagaimana ini bisa terjadi?",
+          content: `<p>Indonesia adalah negara kepulauan dengan garis pantai terpanjang kedua di dunia. Sayangnya, kita juga menjadi salah satu penyumbang sampah plastik terbesar ke lautan.</p><h3>Berapa Banyak Plastik yang Masuk ke Laut?</h3><p>Studi terbaru menunjukkan Indonesia membuang sekitar 1,29 juta ton plastik ke laut setiap tahunnya.</p><h3>Solusi: Ekonomi Sirkular Plastik</h3><p>Salah satu solusi paling inovatif adalah mengubah plastik menjadi material bangunan seperti yang dilakukan EcoHouse.</p>`,
+        },
+        {
+          id: 2,
+          tag: "kesehatan",
+          cat: "🏥 Kesehatan",
+          date: "8 Mar 2025",
+          emoji: "🧬",
+          color: "rgba(156,39,176,0.2)",
+          title: "Mikroplastik dalam Tubuh Kita: Seberapa Berbahaya?",
+          excerpt:
+            "Penelitian terbaru menemukan mikroplastik dalam darah, paru-paru, bahkan ASI manusia.",
+          content: `<p>Bayangkan setiap hari Anda menelan plastik setara satu kartu kredit. Penelitian WHO menyatakan rata-rata manusia mengonsumsi 5 gram plastik per minggu.</p><h3>Dampak Kesehatan</h3><ul><li>Gangguan sistem endokrin</li><li>Peradangan pada jaringan tubuh</li><li>Potensi karsinogenik</li></ul>`,
+        },
+        {
+          id: 3,
+          tag: "material",
+          cat: "🧱 Material",
+          date: "1 Mar 2025",
+          emoji: "🔬",
+          color: "rgba(255,152,0,0.2)",
+          title: "Teknologi Bata Plastik: Lebih Kuat dari Beton?",
+          excerpt:
+            "Bagaimana cara mengubah botol PET menjadi bata yang lebih ringan dan lebih murah?",
+          content: `<p>Botol PET bekas diisi penuh dengan pasir yang dipadatkan, kemudian disusun seperti bata biasa.</p><h3>Keunggulan Teknis</h3><ul><li>Kekuatan tekan: 17x lebih kuat dari bata konvensional</li><li>Insulasi termal: mengurangi panas dalam ruangan hingga 30%</li><li>Anti-gempa dan tahan air</li></ul>`,
+        },
+        {
+          id: 4,
+          tag: "inovasi",
+          cat: "💡 Inovasi",
+          date: "20 Feb 2025",
+          emoji: "🚀",
+          color: "rgba(76,175,110,0.2)",
+          title: "EcoHouse 2.0: Rumah Plastik dengan Panel Surya Terintegrasi",
+          excerpt:
+            "Visi terbaru EcoHouse menggabungkan dinding plastik daur ulang dengan panel surya fleksibel.",
+          content: `<p>EcoHouse 2.0 mengintegrasikan teknologi energi terbarukan langsung ke dalam struktur bangunan.</p><h3>Target: Zero-Energy Home</h3><ul><li>100% listrik dari panel surya terintegrasi</li><li>70% kebutuhan air dari pengumpulan hujan</li><li>Emisi karbon konstruksi negatif</li></ul>`,
+        },
+        {
+          id: 5,
+          tag: "lingkungan",
+          cat: "🌿 Lingkungan",
+          date: "14 Feb 2025",
+          emoji: "🌳",
+          color: "rgba(139,195,74,0.2)",
+          title: "Bank Sampah sebagai Tulang Punggung Ekosistem EcoHouse",
+          excerpt:
+            "Tanpa pasokan plastik yang konsisten, EcoHouse tidak bisa beroperasi.",
+          content: `<p>Bank sampah hadir sebagai sistem terorganisir yang mengubah kebiasaan membuang sampah menjadi sesuatu yang bernilai.</p><h3>Sinergi dengan EcoHouse</h3><p>EcoHouse bermitra dengan 47 bank sampah di 12 kota Indonesia. Setiap bulan, lebih dari 80 ton plastik diproses menjadi material bangunan.</p>`,
+        },
+        {
+          id: 6,
+          tag: "inovasi",
+          cat: "💡 Inovasi",
+          date: "5 Feb 2025",
+          emoji: "🏆",
+          color: "rgba(200,181,96,0.2)",
+          title: "EcoHouse Raih Penghargaan Inovasi Hijau ASEAN 2025",
+          excerpt:
+            "Proyek rumah plastik Indonesia berhasil meraih penghargaan bergengsi di tingkat ASEAN.",
+          content: `<p>EcoHouse Indonesia berhasil meraih Green Innovation Award di ajang ASEAN Sustainable Development Summit 2025.</p><h3>Mengapa EcoHouse Terpilih?</h3><ul><li>Sudah membangun 200+ unit rumah dari plastik daur ulang</li><li>Mengurangi 150 ton plastik dari TPA sejak 2022</li><li>Model bisnis yang dapat direplikasi di negara ASEAN lain</li></ul>`,
+        },
+      ];
+      let currentBlogTag = "all";
+      function renderBlog(posts) {
+        const grid = document.getElementById("blogGrid");
+        if (!grid) return;
+        grid.innerHTML = posts.length
+          ? posts
+              .map(
+                (p) =>
+                  `<div class="blog-card scroll-reveal" onclick="openBlogPost(${p.id})"><div class="blog-thumb" style="background:linear-gradient(135deg,${p.color},rgba(10,26,15,0.3))"><div style="font-size:4rem;position:relative;z-index:1">${p.emoji}</div></div><div class="blog-body"><div class="blog-meta"><span class="blog-cat">${p.cat}</span><span class="blog-date">${p.date}</span></div><h3>${p.title}</h3><p>${p.excerpt}</p><span class="blog-read">Baca Selengkapnya →</span></div></div>`,
+              )
+              .join("")
+          : "<div style='color:var(--text-muted);padding:2rem;text-align:center'>Tidak ada artikel ditemukan.</div>";
+        setTimeout(observeAll, 100);
+      }
+      function filterBlog() {
+        const q = (
+          document.getElementById("blogSearchInput") || { value: "" }
+        ).value.toLowerCase();
+        let posts =
+          currentBlogTag === "all"
+            ? blogPosts
+            : blogPosts.filter((p) => p.tag === currentBlogTag);
+        if (q)
+          posts = posts.filter(
+            (p) =>
+              p.title.toLowerCase().includes(q) ||
+              p.excerpt.toLowerCase().includes(q),
+          );
+        renderBlog(posts);
+      }
+      function filterByTag(tag, btn) {
+        currentBlogTag = tag;
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        filterBlog();
+      }
+      function openBlogPost(id) {
+        const post = blogPosts.find((p) => p.id === id);
+        if (!post) return;
+        document.getElementById("blogListView").classList.add("hidden");
+        const dv = document.getElementById("blogDetailView");
+        dv.classList.add("show");
+        document.getElementById("blogDetailContent").innerHTML =
+          `<div class="blog-meta" style="margin-bottom:1rem"><span class="blog-cat">${post.cat}</span><span class="blog-date">${post.date}</span></div><h1 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--eco-white);line-height:1.2;margin-bottom:1rem">${post.title}</h1><div style="margin:1.5rem 0;height:200px;border-radius:16px;background:linear-gradient(135deg,${post.color},rgba(10,26,15,0.5));display:flex;align-items:center;justify-content:center;font-size:5rem">${post.emoji}</div><div class="blog-detail-content">${post.content}</div>`;
+        window.scrollTo(0, 0);
+      }
+      function closeBlogDetail() {
+        document.getElementById("blogListView").classList.remove("hidden");
+        document.getElementById("blogDetailView").classList.remove("show");
+        window.scrollTo(0, 0);
+      }
+
+      // INIT
+      addActivity("Website EcoHouse dimuat dengan Firebase ✅");
+      renderBlog(blogPosts);
+      setTimeout(() => {
+        document.querySelectorAll(".material-fill").forEach((el) => {
+          const w = el.style.width;
+          el.style.width = "0";
+          setTimeout(() => (el.style.width = w), 100);
+        });
+      }, 500);
+    </script>
+  </body>
+</html>
