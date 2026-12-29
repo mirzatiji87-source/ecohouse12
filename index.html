@@ -162,16 +162,7 @@
         background: rgba(210, 240, 220, 0.8);
         border-color: rgba(45, 122, 62, 0.2);
       }
-      body.light-mode .skills-area {
-        background: rgba(210, 240, 220, 0.4);
-      }
-      body.light-mode .skill-bubble {
-        background: linear-gradient(
-          135deg,
-          rgba(45, 122, 62, 0.3),
-          rgba(76, 175, 110, 0.2)
-        );
-      }
+      body.light-mode .skill-name { color: #1c2b1e; }
       body.light-mode ::-webkit-scrollbar-track {
         background: #f0f7f2;
       }
@@ -496,7 +487,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        animation: rotate 20s linear infinite;
         position: relative;
       }
       .hero-orb {
@@ -510,7 +500,6 @@
           transparent
         );
         border: 1px solid rgba(139, 195, 74, 0.2);
-        animation: pulse 4s ease-in-out infinite;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1278,7 +1267,6 @@
         inset: -8px;
         border-radius: 50%;
         border: 1px dashed rgba(76, 175, 110, 0.3);
-        animation: rotate 10s linear infinite;
       }
       .portfolio-name {
         font-family: "Playfair Display", serif;
@@ -1408,55 +1396,41 @@
         border-radius: 4px;
       }
 
-      /* ── SKILLS ── */
-      .skills-area {
-        position: relative;
-        min-height: 320px;
-        border: 1px dashed rgba(76, 175, 110, 0.2);
-        border-radius: 20px;
-        overflow: hidden;
+      /* ── SKILLS: daftar statis, langsung terbaca ── */
+      .skills-grid {
         margin-top: 2rem;
-        background: rgba(10, 26, 15, 0.4);
+        border-top: 1px solid var(--border-col);
       }
-      .skill-bubble {
-        position: absolute;
-        background: linear-gradient(
-          135deg,
-          rgba(45, 122, 62, 0.6),
-          rgba(76, 175, 110, 0.3)
-        );
-        border: 1px solid rgba(76, 175, 110, 0.4);
-        border-radius: 12px;
-        padding: 0.8rem 1.4rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.4rem;
-        cursor: grab;
-        user-select: none;
-        transition:
-          box-shadow 0.3s,
-          transform 0.1s;
-        animation: float var(--dur, 4s) ease-in-out infinite;
-        animation-delay: var(--delay, 0s);
-        min-width: 90px;
-      }
-      .skill-bubble:active {
-        cursor: grabbing;
-        box-shadow: 0 8px 30px rgba(76, 175, 110, 0.4);
-      }
-      .skill-icon {
-        font-size: 1.8rem;
+      .skill-row {
+        display: grid;
+        grid-template-columns: minmax(150px, 220px) 1fr auto;
+        align-items: baseline;
+        gap: 1.5rem;
+        padding: 1.1rem 0.25rem;
+        border-bottom: 1px solid var(--border-col);
       }
       .skill-name {
-        font-size: 0.78rem;
-        color: var(--eco-glow);
-        font-weight: 500;
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--eco-white);
+      }
+      .skill-evidence {
+        color: var(--text-muted);
+        line-height: 1.55;
       }
       .skill-pct {
         font-family: "Space Mono", monospace;
-        font-size: 0.75rem;
+        font-size: 0.9rem;
         color: var(--eco-lime);
+        white-space: nowrap;
+      }
+      @media (max-width: 700px) {
+        .skill-row {
+          grid-template-columns: 1fr auto;
+          gap: 0.35rem 1rem;
+        }
+        .skill-evidence { grid-column: 1 / -1; }
       }
 
       /* ── CONTACT ── */
@@ -1565,32 +1539,6 @@
         to {
           opacity: 1;
           transform: scale(1);
-        }
-      }
-      @keyframes rotate {
-        from {
-          transform: rotate(0);
-        }
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      @keyframes pulse {
-        0%,
-        100% {
-          transform: scale(1);
-        }
-        50% {
-          transform: scale(1.07);
-        }
-      }
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-14px);
         }
       }
       @keyframes slideInRight {
@@ -2100,10 +2048,6 @@
         font-family: "Space Mono", monospace; font-size: 0.95rem;
         color: var(--accent-gold); min-width: 2rem; text-align: center;
       }
-      .skill-bubble {
-        background: var(--card-bg); border: 1px solid var(--border-col);
-        border-radius: 10px; box-shadow: none;
-      }
       .modal, .project-modal-box {
         background: var(--card-bg); border: 1px solid var(--border-col);
         border-radius: 12px; box-shadow: none;
@@ -2126,7 +2070,6 @@
       body.light-mode .hero-bg { background: #f4efe1; }
       body.light-mode footer, body.light-mode .dash-sidebar,
       body.light-mode #dashboard-page { background: #efe8d6; }
-      body.light-mode .skill-bubble { background: #fbf7ec; }
       body.light-mode .tagline-bar { background: #e3dcc4; color: #2c4a30; }
       body.light-mode #three-canvas { background: #e9e2cd; }
       a:focus-visible, button:focus-visible, input:focus-visible,
@@ -2141,8 +2084,6 @@
       .tagline-bar { font-family: "DM Sans", sans-serif; font-size: 0.95rem; }
       .project-modal-thumb::after { display: none; }
       .dash-avatar { background: var(--eco-green); color: #faf6ea; }
-      .skills-area { background: var(--card-bg); border: 1px solid var(--border-col); border-radius: 12px; }
-      body.light-mode .skills-area { background: #fbf7ec; }
       .stats-row { max-width: 1180px; margin: 0 auto; padding-left: 2rem; padding-right: 2rem; }
       .portfolio-hero { max-width: 860px; margin: 0 auto; }
       .portfolio-bio { max-width: 62ch; margin-left: auto; margin-right: auto; }
@@ -2918,9 +2859,50 @@
         <div class="section-tag">KEAHLIAN TEKNIS</div>
         <h2 class="section-title">Keahlian <span>Saya</span></h2>
         <p class="section-desc">
-          Geser kotak keahlian di bawah ini — mereka juga bergerak sendiri. Persentasenya penilaian saya sendiri, bukan sertifikasi. 
+          Teknologi yang saya pakai, beserta bukti pemakaiannya. Persentase adalah penilaian saya sendiri, bukan sertifikasi.
         </p>
-        <div class="skills-area" id="skillsArea"></div>
+        <div class="skills-grid">
+          <div class="skill-row">
+            <span class="skill-name">HTML</span>
+            <span class="skill-evidence">Struktur halaman EcoHouse dan portofolio web.</span>
+            <span class="skill-pct">95%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">CSS</span>
+            <span class="skill-evidence">Layout responsif serta mode terang dan gelap.</span>
+            <span class="skill-pct">90%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">JavaScript</span>
+            <span class="skill-evidence">Interaksi halaman, dashboard, dan peta.</span>
+            <span class="skill-pct">85%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Bootstrap</span>
+            <span class="skill-evidence">Komponen antarmuka yang cepat dan konsisten.</span>
+            <span class="skill-pct">88%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">PHP</span>
+            <span class="skill-evidence">Logika server, form, dan pengelolaan data.</span>
+            <span class="skill-pct">78%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">MySQL</span>
+            <span class="skill-evidence">Database relasional untuk data aplikasi.</span>
+            <span class="skill-pct">75%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Firebase</span>
+            <span class="skill-evidence">Login dan data realtime pada EcoHouse.</span>
+            <span class="skill-pct">70%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Three.js</span>
+            <span class="skill-evidence">Pratinjau rumah 3D yang bisa diputar di EcoHouse.</span>
+            <span class="skill-pct">65%</span>
+          </div>
+        </div>
       </div>
 
       <!-- CONTACT -->
@@ -3841,7 +3823,6 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
         document.getElementById("navLinks").classList.remove("open");
         window.scrollTo(0, 0);
         if (id === "rumah3d") setTimeout(initThree, 200);
-        if (id === "portfolio") setTimeout(initSkills, 200);
         if (id === "peta") setTimeout(initMap, 400);
         if (id === "blog") {
           renderBlog(blogPosts);
@@ -4113,79 +4094,6 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
         sphericalTheta = 0.8;
         sphericalPhi = 0.9;
         sphericalR = 18;
-      }
-
-      // SKILLS
-      const skillsData = [
-        { name: "HTML", icon: "", pct: "95%", dur: "3.5s", delay: "0s" },
-        { name: "CSS", icon: "", pct: "90%", dur: "4.2s", delay: "0.5s" },
-        {
-          name: "JavaScript",
-          icon: "",
-          pct: "85%",
-          dur: "3.8s",
-          delay: "1s",
-        },
-        { name: "PHP", icon: "", pct: "78%", dur: "4.5s", delay: "0.8s" },
-        { name: "MySQL", icon: "", pct: "75%", dur: "3.2s", delay: "1.5s" },
-        {
-          name: "Three.js",
-          icon: "",
-          pct: "65%",
-          dur: "4.8s",
-          delay: "0.3s",
-        },
-        {
-          name: "Firebase",
-          icon: "",
-          pct: "70%",
-          dur: "3.6s",
-          delay: "1.2s",
-        },
-        { name: "Bootstrap", icon: "", pct: "88%", dur: "4s", delay: "0.7s" },
-      ];
-      function initSkills() {
-        const area = document.getElementById("skillsArea");
-        if (!area || area.children.length > 0) return;
-        const aW = area.clientWidth || 700,
-          aH = area.clientHeight || 320;
-        skillsData.forEach((s) => {
-          const el = document.createElement("div");
-          el.className = "skill-bubble";
-          el.style.cssText = `--dur:${s.dur};--delay:${s.delay};left:${Math.random() * (aW - 110)}px;top:${Math.random() * (aH - 90)}px;`;
-          el.innerHTML = `<span class="skill-name">${s.name}</span><span class="skill-pct">${s.pct}</span>`;
-          makeDraggable(el, area);
-          area.appendChild(el);
-        });
-      }
-      function makeDraggable(el, container) {
-        let ox,
-          oy,
-          dragging = false;
-        el.addEventListener("mousedown", (e) => {
-          dragging = true;
-          el.style.animation = "none";
-          const r = el.getBoundingClientRect(),
-            cr = container.getBoundingClientRect();
-          ox = e.clientX - r.left;
-          oy = e.clientY - r.top;
-        });
-        window.addEventListener("mousemove", (e) => {
-          if (!dragging) return;
-          const cr = container.getBoundingClientRect();
-          let nx = e.clientX - cr.left - ox,
-            ny = e.clientY - cr.top - oy;
-          nx = Math.max(0, Math.min(cr.width - el.offsetWidth, nx));
-          ny = Math.max(0, Math.min(cr.height - el.offsetHeight, ny));
-          el.style.left = nx + "px";
-          el.style.top = ny + "px";
-        });
-        window.addEventListener("mouseup", () => {
-          if (dragging) {
-            dragging = false;
-            el.style.animation = "";
-          }
-        });
       }
 
       // SCROLL REVEAL
