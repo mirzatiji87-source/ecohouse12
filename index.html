@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EcoHouse – Rumah dari Limbah Plastik | Portfolio Mirza</title>
+    <title>EcoHouse — Konsep Rumah dari Plastik Daur Ulang | Portofolio Mirza</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-    <!-- ✅ FIREBASE SDKs (Realtime Database) -->
+    <!-- FIREBASE SDKs (Realtime Database) -->
     <script type="module">
       import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
       import {
@@ -407,7 +407,7 @@
         animation: fadeUp 0.8s ease both;
       }
       .hero-badge::before {
-        content: "🌿";
+        content: "";
       }
       .hero-title {
         font-family: "Playfair Display", serif;
@@ -1947,6 +1947,215 @@
           grid-template-columns: 1fr !important;
         }
       }
+    
+      /* ── Penajaman tampilan (Tahap 1): palet disiplinkan, permukaan datar ── */
+      :root {
+        --eco-dark: #0b1d12;
+        --eco-mid: #16301e;
+        --eco-green: #2d7a3e;
+        --eco-bright: #57a86b;
+        --eco-lime: #a8c256;
+        --eco-glow: #c9dcc4;
+        --eco-cream: #f2ecdc;
+        --eco-white: #faf6ea;
+        --accent-gold: #c8b560;
+        --text-muted: #a9bfa9;
+        --card-bg: #122619;
+        --glass: transparent;
+        --bg-main: #0b1d12;
+        --bg-nav: #0b1d12;
+        --bg-card: #122619;
+        --text-main: #f2ecdc;
+        --border-col: rgba(201, 220, 196, 0.16);
+      }
+      body.light-mode {
+        --eco-dark: #f4efe1;
+        --eco-mid: #e3dcc4;
+        --eco-green: #256b34;
+        --eco-bright: #1e5c2c;
+        --eco-lime: #5c7a1e;
+        --eco-glow: #2c4a30;
+        --eco-cream: #1c2b1e;
+        --eco-white: #14231a;
+        --text-muted: #4d5f4c;
+        --card-bg: #fbf7ec;
+        --bg-main: #f4efe1;
+        --bg-nav: #f4efe1;
+        --bg-card: #fbf7ec;
+        --text-main: #1c2b1e;
+        --border-col: rgba(28, 58, 34, 0.2);
+        background: #f4efe1;
+        color: #1c2b1e;
+      }
+      body { background: var(--bg-main); color: var(--text-main); line-height: 1.6; }
+      body::before { display: none; }
+      nav {
+        background: var(--bg-nav);
+        backdrop-filter: none;
+        border-bottom: 1px solid var(--border-col);
+        padding: 1rem 2rem;
+      }
+      .nav-logo { color: var(--text-main); }
+      .nav-logo span { color: var(--eco-lime); }
+      .nav-links a { color: var(--eco-glow); letter-spacing: 0.01em; }
+      .nav-btn, .btn-primary, .btn-secondary, .filter-btn, .ctrl-btn {
+        border-radius: 8px;
+      }
+      .btn-primary { background: var(--eco-green); color: #faf6ea; box-shadow: none; }
+      .btn-primary:hover { background: var(--eco-bright); transform: translateY(-1px); box-shadow: none; }
+      .btn-secondary { border-color: var(--border-col); color: var(--eco-glow); }
+      .btn-secondary:hover { background: var(--card-bg); border-color: var(--eco-bright); }
+      .theme-toggle {
+        width: auto; height: 38px; padding: 0 0.9rem; border-radius: 8px;
+        background: transparent; border: 1px solid var(--border-col);
+        color: var(--eco-glow); font-family: "DM Sans", sans-serif;
+        font-size: 0.85rem; font-weight: 600;
+      }
+      .theme-toggle:hover { background: var(--card-bg); transform: none; }
+      .hero { padding: 8rem 2rem 4.5rem; max-width: 1180px; margin: 0 auto; }
+      .hero-bg { background: var(--bg-main); }
+      .hero-badge {
+        background: transparent; border: none; border-left: 3px solid var(--accent-gold);
+        border-radius: 0; padding: 0.15rem 0 0.15rem 0.8rem;
+        font-family: "Space Mono", monospace; font-size: 0.72rem;
+        letter-spacing: 0.14em; color: var(--eco-glow);
+      }
+      .hero-badge::before { content: none; }
+      .hero-title { color: var(--text-main); letter-spacing: -0.01em; }
+      .hero-title .highlight { color: var(--eco-lime); }
+      .hero-subtitle { color: var(--text-muted); max-width: 54ch; }
+      .hero-orb {
+        width: 280px; height: 280px; border-radius: 12px; animation: none;
+        background: var(--card-bg); border: 1px solid var(--border-col);
+        color: var(--eco-lime); flex-direction: column; gap: 1rem;
+      }
+      .hero-orb svg { width: 150px; height: auto; }
+      .hero-orb-label {
+        font-family: "Space Mono", monospace; font-size: 0.72rem;
+        letter-spacing: 0.14em; color: var(--text-muted); text-transform: uppercase;
+      }
+      .tagline-bar {
+        background: var(--eco-mid); color: var(--eco-glow);
+        letter-spacing: 0.04em; text-transform: none;
+      }
+      .section { padding: 4.5rem 2rem; max-width: 1180px; margin: 0 auto; }
+      .section-tag {
+        background: transparent; border: none; padding: 0;
+        font-size: 0.72rem; letter-spacing: 0.16em; color: var(--accent-gold);
+      }
+      .section-title { color: var(--text-main); }
+      .section-title span { color: var(--eco-lime); }
+      .section-desc { max-width: 62ch; }
+      .stat-card, .edu-card, .material-card, .project-card, .blog-card,
+      .contact-form, .contact-item, .dash-card, .dash-form, .info-box,
+      .map-loc-card {
+        background: var(--card-bg); border: 1px solid var(--border-col);
+        border-radius: 12px; box-shadow: none; backdrop-filter: none;
+      }
+      .stat-card:hover, .edu-card:hover, .material-card:hover,
+      .project-card:hover, .blog-card:hover {
+        transform: translateY(-2px); border-color: var(--eco-bright);
+        box-shadow: none;
+      }
+      .edu-card::before { background: var(--accent-gold); height: 2px; }
+      .edu-icon {
+        font-family: "Space Mono", monospace; font-size: 0.85rem;
+        letter-spacing: 0.18em; color: var(--accent-gold);
+        margin-bottom: 1.1rem;
+      }
+      .edu-card h3, .blog-card h3 { color: var(--text-main); }
+      .edu-tag, .project-tag, .blog-cat, .loc-tag {
+        background: transparent; border: 1px solid var(--border-col);
+        border-radius: 999px; color: var(--eco-glow);
+      }
+      .material-thumb, .project-thumb, .blog-thumb, .project-modal-thumb {
+        background: var(--eco-mid); color: var(--eco-glow);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .material-thumb { height: 110px; }
+      .material-thumb span, .project-mark, .blog-mark, .project-modal-mark {
+        font-family: "Space Mono", monospace; font-size: 1rem;
+        letter-spacing: 0.28em; color: var(--eco-glow);
+      }
+      .project-thumb { height: 150px; }
+      .blog-thumb { min-height: 120px; }
+      .project-modal-mark { font-size: 1.4rem; }
+      .material-fill { background: var(--eco-lime); }
+      .portfolio-avatar {
+        background: var(--eco-mid); border: 1px solid var(--border-col);
+        color: var(--eco-cream); font-family: "Playfair Display", serif;
+        font-size: 3.2rem; font-weight: 700;
+      }
+      body.light-mode .portfolio-avatar { color: #1c2b1e; }
+      .portfolio-avatar::after { display: none; }
+      .portfolio-role {
+        font-family: "Space Mono", monospace; letter-spacing: 0.12em;
+        color: var(--accent-gold); text-transform: uppercase; font-size: 0.8rem;
+      }
+      .social-btn {
+        background: transparent; border: 1px solid var(--border-col);
+        border-radius: 8px; color: var(--eco-glow);
+      }
+      .contact-item-icon {
+        font-family: "Space Mono", monospace; font-size: 0.95rem;
+        color: var(--accent-gold); min-width: 2rem; text-align: center;
+      }
+      .skill-bubble {
+        background: var(--card-bg); border: 1px solid var(--border-col);
+        border-radius: 10px; box-shadow: none;
+      }
+      .modal, .project-modal-box {
+        background: var(--card-bg); border: 1px solid var(--border-col);
+        border-radius: 12px; box-shadow: none;
+      }
+      .toast { background: var(--eco-mid); border-color: var(--border-col); box-shadow: none; }
+      #toastIcon { color: var(--eco-lime); font-weight: 700; }
+      .upload-mark {
+        font-family: "Space Mono", monospace; letter-spacing: 0.3em;
+        color: var(--text-muted); margin-bottom: 1rem; font-size: 0.85rem;
+      }
+      body.light-mode nav, body.light-mode .dash-header { background: #f4efe1; }
+      body.light-mode .edu-card, body.light-mode .material-card,
+      body.light-mode .project-card, body.light-mode .stat-card,
+      body.light-mode .contact-form, body.light-mode .contact-item,
+      body.light-mode .blog-card, body.light-mode .dash-form,
+      body.light-mode .dash-card, body.light-mode .modal,
+      body.light-mode .project-modal-box {
+        background: #fbf7ec; border-color: rgba(28, 58, 34, 0.2);
+      }
+      body.light-mode .hero-bg { background: #f4efe1; }
+      body.light-mode footer, body.light-mode .dash-sidebar,
+      body.light-mode #dashboard-page { background: #efe8d6; }
+      body.light-mode .skill-bubble { background: #fbf7ec; }
+      body.light-mode .tagline-bar { background: #e3dcc4; color: #2c4a30; }
+      body.light-mode #three-canvas { background: #e9e2cd; }
+      a:focus-visible, button:focus-visible, input:focus-visible,
+      select:focus-visible, textarea:focus-visible {
+        outline: 2px solid var(--eco-lime); outline-offset: 2px;
+      }
+
+      .hero-3d-preview {
+        width: auto; height: auto; border-radius: 0; background: transparent;
+        border: none; animation: none;
+      }
+      .tagline-bar { font-family: "DM Sans", sans-serif; font-size: 0.95rem; }
+      .project-modal-thumb::after { display: none; }
+      .dash-avatar { background: var(--eco-green); color: #faf6ea; }
+      .skills-area { background: var(--card-bg); border: 1px solid var(--border-col); border-radius: 12px; }
+      body.light-mode .skills-area { background: #fbf7ec; }
+      .stats-row { max-width: 1180px; margin: 0 auto; padding-left: 2rem; padding-right: 2rem; }
+      .portfolio-hero { max-width: 860px; margin: 0 auto; }
+      .portfolio-bio { max-width: 62ch; margin-left: auto; margin-right: auto; }
+
+      .nav-btn { color: #faf6ea; }
+      body.light-mode .section-tag, body.light-mode .portfolio-role,
+      body.light-mode .edu-icon, body.light-mode .contact-item-icon {
+        color: #7a6420;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        html { scroll-behavior: auto; }
+      }
     </style>
   </head>
   <body>
@@ -1954,25 +2163,26 @@
     <nav id="navbar">
       <div class="nav-logo">Eco<span>House</span></div>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#" onclick="showPage('home')">🏠 Home</a></li>
-        <li><a href="#" onclick="showPage('edukasi')">📚 Edukasi</a></li>
-        <li><a href="#" onclick="showPage('material')">🧱 Material</a></li>
-        <li><a href="#" onclick="showPage('rumah3d')">🏗️ Rumah 3D</a></li>
-        <li><a href="#" onclick="showPage('peta')">🗺️ Peta</a></li>
-        <li><a href="#" onclick="showPage('blog')">📰 Blog</a></li>
-        <li><a href="#" onclick="showPage('portfolio')">👨‍💻 Portfolio</a></li>
+        <li><a href="#" onclick="showPage('home')">Beranda</a></li>
+        <li><a href="#" onclick="showPage('edukasi')">Edukasi</a></li>
+        <li><a href="#" onclick="showPage('material')">Material</a></li>
+        <li><a href="#" onclick="showPage('rumah3d')">Rumah 3D</a></li>
+        <li><a href="#" onclick="showPage('peta')">Peta</a></li>
+        <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+        <li><a href="#" onclick="showPage('portfolio')">Portofolio</a></li>
       </ul>
       <div style="display: flex; gap: 0.6rem; align-items: center">
         <button
           class="theme-toggle"
           id="themeToggle"
           onclick="toggleTheme()"
-          title="Toggle Dark/Light"
+          title="Ganti mode terang/gelap"
+          aria-label="Ganti mode terang atau gelap"
         >
-          🌙
+          Terang
         </button>
         <button class="nav-btn" onclick="openLogin()" id="loginBtn">
-          Login
+          Masuk
         </button>
         <button
           class="nav-btn"
@@ -1980,7 +2190,7 @@
           id="dashBtn"
           style="display: none"
         >
-          Dashboard
+          Dasbor
         </button>
         <button
           class="nav-btn"
@@ -1992,7 +2202,7 @@
             border: 1px solid rgba(255, 80, 80, 0.3);
           "
         >
-          Logout
+          Keluar
         </button>
         <button class="hamburger" id="hamburger" onclick="toggleNav()">
           <span></span><span></span><span></span>
@@ -2005,55 +2215,56 @@
       <div class="hero">
         <div class="hero-bg"></div>
         <div class="hero-content">
-          <div class="hero-badge">ECO-FRIENDLY INNOVATION</div>
+          <div class="hero-badge">KONSEP RUMAH DARI PLASTIK DAUR ULANG</div>
           <h1 class="hero-title">
             Ubah <span class="highlight">Sampah Plastik</span><br />Menjadi
             Rumah<br />Masa Depan
           </h1>
           <p class="hero-subtitle">
-            Solusi inovatif untuk krisis sampah plastik Indonesia. Membangun
-            hunian layak, terjangkau, dan ramah lingkungan dari limbah yang ada
-            di sekitar kita.
+            EcoHouse adalah konsep dan bahan belajar: botol PET bekas, panel
+            plastik HDPE daur ulang, dan bambu dirangkai menjadi gagasan rumah
+            kecil. Di situs ini kamu bisa membaca materinya dan melihat model
+            3D-nya — ini belum rumah yang sudah terbangun.
           </p>
           <div class="hero-btns">
             <button class="btn-primary" onclick="showPage('edukasi')">
-              Mulai Jelajahi 🌿
+              Baca Materi Edukasi 
             </button>
             <button class="btn-secondary" onclick="showPage('rumah3d')">
-              Lihat Rumah 3D 🏠
+              Lihat Model Rumah 3D 
             </button>
           </div>
         </div>
         <div class="hero-visual">
-          <div class="hero-3d-preview"><div class="hero-orb">🏡</div></div>
+          <div class="hero-3d-preview"><div class="hero-orb" aria-hidden="true"><svg viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 52 L60 16 L106 52"/><path d="M26 46 V84 H94 V46"/><path d="M50 84 V62 H70 V84"/><path d="M60 16 V8 M52 8 H68"/></svg><span class="hero-orb-label">Model konsep EcoHouse</span></div></div>
         </div>
       </div>
       <div class="tagline-bar">
-        "SAMPAH HARI INI, RUMAH UNTUK MASA DEPAN." &nbsp;—&nbsp; ECOHOUSE 2025
+        Sampah hari ini, bahan belajar untuk rumah masa depan.
       </div>
       <div class="stats-row">
         <div class="stat-card scroll-reveal">
-          <div class="stat-num">68M+</div>
+          <div class="stat-num">4</div>
           <div class="stat-label">
-            Ton sampah plastik per tahun di Indonesia
+            Material yang dibahas: botol PET, HDPE, bambu, dan mortar
           </div>
         </div>
         <div class="stat-card scroll-reveal" style="animation-delay: 0.1s">
-          <div class="stat-num">40%</div>
+          <div class="stat-num">3D</div>
           <div class="stat-label">
-            Dapat didaur ulang menjadi material bangunan
+            Model rumah konsep yang bisa diputar dan diperbesar
           </div>
         </div>
         <div class="stat-card scroll-reveal" style="animation-delay: 0.2s">
-          <div class="stat-num">3x</div>
-          <div class="stat-label">Lebih tahan lama dari bata konvensional</div>
+          <div class="stat-num">6</div>
+          <div class="stat-label">Artikel edukasi soal plastik, kesehatan, dan material</div>
         </div>
       </div>
       <div class="section">
         <div style="text-align: center">
-          <div class="section-tag">KENAPA ECOHOUSE?</div>
+          <div class="section-tag">GAGASAN DASARNYA</div>
           <h2 class="section-title" style="text-align: center">
-            Tiga Pilar <span>Keberlanjutan</span>
+            Kenapa Plastik <span>Dicoba Jadi Bahan?</span>
           </h2>
         </div>
         <div
@@ -2065,34 +2276,35 @@
           "
         >
           <div class="edu-card scroll-reveal">
-            <div class="edu-icon">♻️</div>
+            <div class="edu-icon" aria-hidden="true">01</div>
             <h3>Ramah Lingkungan</h3>
             <p>
-              Mengurangi sampah plastik yang mencemari lautan, tanah, dan udara
-              di sekitar kita.
+              Botol dan kemasan plastik yang biasanya berakhir di TPA atau sungai
+              dipakai ulang sebagai bahan, bukan langsung dibuang.
             </p>
           </div>
           <div class="edu-card scroll-reveal" style="transition-delay: 0.1s">
-            <div class="edu-icon">💰</div>
-            <h3>Hemat Biaya</h3>
+            <div class="edu-icon" aria-hidden="true">02</div>
+            <h3>Bahan Bekas, Biaya Bahan Rendah</h3>
             <p>
-              Biaya konstruksi lebih rendah hingga 40% dibanding bangunan
-              konvensional.
+              Bahan bekas bisa menekan biaya bahan. Total biayanya tetap
+              tergantung desain, tenaga kerja, dan hasil uji keamanan —
+              belum ada angka pasti yang bisa dijanjikan di sini.
             </p>
           </div>
           <div class="edu-card scroll-reveal" style="transition-delay: 0.2s">
-            <div class="edu-icon">🏘️</div>
-            <h3>Hunian Layak</h3>
+            <div class="edu-icon" aria-hidden="true">03</div>
+            <h3>Rumah Kecil yang Masuk Akal</h3>
             <p>
-              Memberikan solusi perumahan terjangkau bagi masyarakat
-              berpenghasilan rendah.
+              Gagasannya rumah kecil sederhana untuk keluarga berpenghasilan
+              rendah, dengan syarat kekuatan dan keamanannya terbukti dulu.
             </p>
           </div>
         </div>
       </div>
       <footer>
         <p>
-          © 2025 <span>EcoHouse</span> — Dibuat dengan 💚 oleh
+          © 2026 <span>EcoHouse</span> — Dibuat oleh
           <span>Mirza</span>
         </p>
       </footer>
@@ -2102,79 +2314,82 @@
     <div class="page" id="edukasi">
       <div style="padding-top: 5rem"></div>
       <div class="section">
-        <div class="section-tag">EDUKASI & WAWASAN</div>
+        <div class="section-tag">EDUKASI</div>
         <h2 class="section-title">Krisis Plastik <span>Indonesia</span></h2>
         <p class="section-desc">
-          Memahami masalah adalah langkah pertama menuju solusi. Mari kita
-          pelajari dampak nyata sampah plastik.
+          Enam bacaan singkat soal dari mana masalah plastik datang, apa
+          dampaknya, dan kenapa material bangunan jadi salah satu arah
+          percobaannya.
         </p>
         <div class="edu-grid">
           <div class="edu-card scroll-reveal">
-            <div class="edu-icon">🌊</div>
-            <h3>Indonesia Penyumbang Sampah Plastik Terbesar ke-2</h3>
+            <div class="edu-icon" aria-hidden="true">04</div>
+            <h3>Sampah Plastik Indonesia dan Laut</h3>
             <p>
-              Indonesia merupakan penyumbang sampah plastik ke laut terbesar
-              kedua di dunia, menghasilkan sekitar 3,2 juta ton sampah plastik
-              per tahun yang tidak terkelola dengan baik.
+              Indonesia termasuk penyumbang besar sampah plastik ke laut.
+              Perkiraan jumlahnya berbeda antarstudi, jadi halaman ini tidak
+              mengunci satu angka — yang jelas, sebagian sampah plastik kita
+              belum terkelola dan berakhir di sungai serta laut.
             </p>
-            <span class="edu-tag">📊 Fakta Lingkungan</span>
+            <span class="edu-tag">Lingkungan</span>
           </div>
           <div class="edu-card scroll-reveal" style="transition-delay: 0.1s">
-            <div class="edu-icon">🧬</div>
+            <div class="edu-icon" aria-hidden="true">05</div>
             <h3>Bahaya Mikroplastik bagi Kesehatan</h3>
             <p>
-              Plastik yang terurai menjadi partikel kecil (mikroplastik) masuk
-              ke rantai makanan. Penelitian menunjukkan mikroplastik ditemukan
-              dalam darah manusia, paru-paru, hingga ASI ibu menyusui.
+              Plastik yang terurai menjadi partikel kecil (mikroplastik) bisa
+              masuk ke rantai makanan. Sejumlah penelitian melaporkan
+              mikroplastik ditemukan di tubuh manusia; seberapa besar
+              dampaknya masih terus diteliti.
             </p>
-            <span class="edu-tag">🏥 Dampak Kesehatan</span>
+            <span class="edu-tag">Kesehatan</span>
           </div>
           <div class="edu-card scroll-reveal" style="transition-delay: 0.2s">
-            <div class="edu-icon">🌡️</div>
+            <div class="edu-icon" aria-hidden="true">06</div>
             <h3>Perubahan Iklim & Emisi CO₂</h3>
             <p>
               Pembakaran sampah plastik menghasilkan gas beracun dan
               berkontribusi pada emisi karbon dioksida yang mempercepat
               pemanasan global dan perubahan iklim.
             </p>
-            <span class="edu-tag">🌍 Iklim Global</span>
+            <span class="edu-tag">Iklim</span>
           </div>
           <div class="edu-card scroll-reveal" style="transition-delay: 0.3s">
-            <div class="edu-icon">🐠</div>
-            <h3>Kehancuran Ekosistem Laut</h3>
+            <div class="edu-icon" aria-hidden="true">07</div>
+            <h3>Ekosistem Laut yang Tertekan</h3>
             <p>
-              Lebih dari 700 spesies laut terancam akibat plastik. Terumbu
-              karang, mangrove, dan biota laut lainnya rusak parah akibat sampah
-              plastik yang mencemari perairan Indonesia.
+              Banyak hewan laut terjerat atau menelan plastik, dan habitat
+              seperti terumbu karang serta mangrove ikut tertekan oleh sampah
+              yang masuk ke perairan Indonesia.
             </p>
-            <span class="edu-tag">🌊 Ekosistem</span>
+            <span class="edu-tag">Ekosistem</span>
           </div>
           <div class="edu-card scroll-reveal" style="transition-delay: 0.4s">
-            <div class="edu-icon">🏗️</div>
-            <h3>Solusi: Plastik Menjadi Material Bangunan</h3>
+            <div class="edu-icon" aria-hidden="true">08</div>
+            <h3>Percobaan: Plastik Menjadi Material Bangunan</h3>
             <p>
-              Plastik yang dicacah, dileleh, dan dicetak ulang bisa menjadi
-              bata, panel dinding, bahkan seluruh struktur rumah. Teknologi ini
-              sudah digunakan di Kolombia, Kenya, dan mulai berkembang di
-              Indonesia.
+              Plastik yang dicacah, dilelehkan, dan dicetak ulang bisa menjadi
+              bata atau panel dinding. Contoh nyatanya sudah ada, misalnya
+              bata plastik di Kolombia dan Kenya; di Indonesia arah ini masih
+              tahap percobaan dan perlu uji kekuatan.
             </p>
-            <span class="edu-tag">✅ Solusi Inovatif</span>
+            <span class="edu-tag">Material Bangunan</span>
           </div>
           <div class="edu-card scroll-reveal" style="transition-delay: 0.5s">
-            <div class="edu-icon">📈</div>
+            <div class="edu-icon" aria-hidden="true">09</div>
             <h3>Peluang Ekonomi Sirkular</h3>
             <p>
-              Model ekonomi sirkular berbasis daur ulang plastik dapat
-              menciptakan lapangan kerja baru, mengurangi kemiskinan, dan
-              membangun industri hijau yang berkelanjutan di Indonesia.
+              Kalau plastik bekas punya pembeli tetap — misalnya untuk bahan
+              bangunan — pemulung dan bank sampah punya penghasilan yang lebih
+              jelas. Itu peluangnya, bukan jaminan otomatis.
             </p>
-            <span class="edu-tag">💼 Ekonomi Hijau</span>
+            <span class="edu-tag">Ekonomi Sirkular</span>
           </div>
         </div>
       </div>
       <footer>
         <p>
-          © 2025 <span>EcoHouse</span> —
+          © 2026 <span>EcoHouse</span> —
           <span>Sampah hari ini, rumah untuk masa depan.</span>
         </p>
       </footer>
@@ -2187,29 +2402,20 @@
         <div class="section-tag">BAHAN BANGUNAN</div>
         <h2 class="section-title">Material <span>EcoHouse</span></h2>
         <p class="section-desc">
-          Setiap komponen bangunan dipilih dan diproses dengan teliti untuk
-          memastikan kualitas, keamanan, dan keberlanjutan.
+          Empat bahan yang dipakai dalam konsep EcoHouse, cara pakainya, dan
+          catatan jujurnya. Batang pada kartu adalah ilustrasi perbandingan
+          kasar, bukan hasil uji laboratorium.
         </p>
         <div class="material-grid">
           <div class="material-card scroll-reveal">
-            <div
-              class="material-thumb"
-              style="
-                background: linear-gradient(
-                  135deg,
-                  rgba(0, 150, 200, 0.15),
-                  rgba(0, 100, 150, 0.1)
-                );
-              "
-            >
-              🍶
-            </div>
+            <div class="material-thumb" aria-hidden="true"><span>PET</span></div>
             <div class="material-info">
               <h3>Botol PET</h3>
               <p>
-                Botol minuman bekas diisi pasir & tanah padat, menjadi "bata
-                botol" yang kuat dan insulatif. Satu rumah membutuhkan ±14.000
-                botol.
+                Botol minuman bekas diisi pasir dan tanah yang dipadatkan, lalu
+                disusun seperti bata. Model konsep di situs ini memperkirakan
+                kebutuhannya sekitar 14.000 botol — perkiraan kasar, bukan
+                hitungan konstruksi final.
               </p>
               <div class="material-bar">
                 <div class="material-fill" style="width: 90%"></div>
@@ -2224,7 +2430,7 @@
                 "
               >
                 <span>Kekuatan Struktural</span
-                ><span style="color: var(--eco-lime)">90%</span>
+                ><span style="color: var(--eco-lime)">Tinggi</span>
               </div>
             </div>
           </div>
@@ -2232,18 +2438,7 @@
             class="material-card scroll-reveal"
             style="transition-delay: 0.1s"
           >
-            <div
-              class="material-thumb"
-              style="
-                background: linear-gradient(
-                  135deg,
-                  rgba(100, 200, 80, 0.15),
-                  rgba(60, 150, 50, 0.1)
-                );
-              "
-            >
-              🔩
-            </div>
+            <div class="material-thumb" aria-hidden="true"><span>HDPE</span></div>
             <div class="material-info">
               <h3>Plastik Daur Ulang (HDPE)</h3>
               <p>
@@ -2263,7 +2458,7 @@
                 "
               >
                 <span>Ketahanan Cuaca</span
-                ><span style="color: var(--eco-lime)">85%</span>
+                ><span style="color: var(--eco-lime)">Tinggi</span>
               </div>
             </div>
           </div>
@@ -2271,24 +2466,12 @@
             class="material-card scroll-reveal"
             style="transition-delay: 0.2s"
           >
-            <div
-              class="material-thumb"
-              style="
-                background: linear-gradient(
-                  135deg,
-                  rgba(200, 150, 50, 0.15),
-                  rgba(150, 100, 30, 0.1)
-                );
-              "
-            >
-              🪵
-            </div>
+            <div class="material-thumb" aria-hidden="true"><span>BAMBU</span></div>
             <div class="material-info">
               <h3>Bambu & Kayu Daur Ulang</h3>
               <p>
-                Digunakan sebagai rangka utama bangunan. Bambu lokal memiliki
-                kekuatan tarik setara baja ringan dan dapat dipanen setiap 3-5
-                tahun.
+                Dipakai sebagai rangka utama bangunan. Bambu lokal ringan dan
+                lentur, dan umumnya dapat dipanen setiap 3–5 tahun.
               </p>
               <div class="material-bar">
                 <div class="material-fill" style="width: 80%"></div>
@@ -2303,7 +2486,7 @@
                 "
               >
                 <span>Fleksibilitas</span
-                ><span style="color: var(--eco-lime)">80%</span>
+                ><span style="color: var(--eco-lime)">Sedang–tinggi</span>
               </div>
             </div>
           </div>
@@ -2311,23 +2494,14 @@
             class="material-card scroll-reveal"
             style="transition-delay: 0.3s"
           >
-            <div
-              class="material-thumb"
-              style="
-                background: linear-gradient(
-                  135deg,
-                  rgba(180, 180, 180, 0.15),
-                  rgba(120, 120, 120, 0.1)
-                );
-              "
-            >
-              🧱
-            </div>
+            <div class="material-thumb" aria-hidden="true"><span>MORTAR</span></div>
             <div class="material-info">
               <h3>Mortar Eco-Semen</h3>
               <p>
-                Campuran pasir, kapur, dan abu fly ash dari limbah industri.
-                Mengurangi penggunaan semen konvensional hingga 60%.
+                Campuran pasir, kapur, dan abu sisa pembakaran (fly ash).
+                Tujuannya mengurangi kebutuhan semen; seberapa besar
+                pengurangannya tergantung campuran dan harus dibuktikan lewat
+                uji kekuatan.
               </p>
               <div class="material-bar">
                 <div class="material-fill" style="width: 75%"></div>
@@ -2342,7 +2516,7 @@
                 "
               >
                 <span>Ramah Lingkungan</span
-                ><span style="color: var(--eco-lime)">75%</span>
+                ><span style="color: var(--eco-lime)">Sedang</span>
               </div>
             </div>
           </div>
@@ -2350,7 +2524,7 @@
       </div>
       <footer>
         <p>
-          © 2025 <span>EcoHouse</span> —
+          © 2026 <span>EcoHouse</span> —
           <span>Sampah hari ini, rumah untuk masa depan.</span>
         </p>
       </footer>
@@ -2360,29 +2534,30 @@
     <div class="page" id="rumah3d">
       <div style="padding-top: 5rem"></div>
       <div class="section">
-        <div class="section-tag">VISUALISASI INTERAKTIF</div>
+        <div class="section-tag">MODEL INTERAKTIF</div>
         <h2 class="section-title">Model Rumah <span>3D</span></h2>
         <p class="section-desc">
-          Putar, zoom, dan eksplorasi desain rumah EcoHouse dari berbagai sudut
-          pandang menggunakan teknologi Three.js.
+          Putar dan perbesar model konsep rumah EcoHouse dari berbagai sudut.
+          Model ini dibuat dengan Three.js untuk membantu membayangkan
+          bentuknya, bukan gambar kerja konstruksi.
         </p>
         <div class="three-controls">
           <button class="ctrl-btn active" onclick="setView('default', this)">
-            🏠 Default
+            Default
           </button>
           <button class="ctrl-btn" onclick="setView('top', this)">
-            ⬆️ Atas
+            Atas
           </button>
           <button class="ctrl-btn" onclick="setView('side', this)">
-            ↔️ Samping
+            Samping
           </button>
           <button class="ctrl-btn" onclick="setView('front', this)">
-            👁️ Depan
+            Depan
           </button>
           <button class="ctrl-btn" onclick="toggleAutoRotate(this)">
-            🔄 Auto Putar
+            Putar Otomatis
           </button>
-          <button class="ctrl-btn" onclick="resetCamera()">🎯 Reset</button>
+          <button class="ctrl-btn" onclick="resetCamera()">Reset</button>
         </div>
         <div id="three-canvas"></div>
         <div class="three-info">
@@ -2392,11 +2567,11 @@
           </div>
           <div class="info-box">
             <div class="val">14.000</div>
-            <div class="lbl">Botol Plastik</div>
+            <div class="lbl">Botol Plastik (perkiraan model)</div>
           </div>
           <div class="info-box">
             <div class="val">~Rp 60 Juta</div>
-            <div class="lbl">Estimasi Biaya</div>
+            <div class="lbl">Perkiraan Kasar Biaya</div>
           </div>
         </div>
         <div
@@ -2410,13 +2585,13 @@
             color: var(--text-muted);
           "
         >
-          💡 <strong style="color: var(--eco-bright)">Tip:</strong> Klik & drag
-          untuk memutar. Scroll/pinch untuk zoom.
+          <strong style="color: var(--eco-bright)">Cara pakai:</strong> klik dan
+          geser untuk memutar, gulir atau cubit untuk memperbesar.
         </div>
       </div>
       <footer>
         <p>
-          © 2025 <span>EcoHouse</span> —
+          © 2026 <span>EcoHouse</span> —
           <span>Sampah hari ini, rumah untuk masa depan.</span>
         </p>
       </footer>
@@ -2426,46 +2601,46 @@
     <div class="page" id="portfolio">
       <div style="padding-top: 4rem"></div>
       <div class="portfolio-hero">
-        <div class="portfolio-avatar">👨‍💻</div>
+        <div class="portfolio-avatar" aria-hidden="true">M</div>
         <h1 class="portfolio-name">Mirza</h1>
-        <div class="portfolio-role">// FULL-STACK WEB DEVELOPER</div>
+        <div class="portfolio-role">Pengembang Web dari Wonosobo</div>
         <p class="portfolio-bio">
-          Halo! Saya Mirza, seorang web developer yang passionate dalam
-          membangun aplikasi web modern, interaktif, dan bermakna. Saat ini
-          fokus pada teknologi front-end dan pengembangan solusi digital yang
-          berdampak.
+          Halo, saya Mirza. Saya membangun aplikasi web — dari tampilan
+          sampai logika di belakangnya. EcoHouse adalah salah satu proyek
+          belajar saya: menggabungkan halaman edukasi, model rumah 3D, dan
+          login berbasis Firebase dalam satu situs.
         </p>
         <div class="portfolio-socials">
-          <a class="social-btn" href="mailto:mirzatiji87@gmail.com">📧 Email</a>
+          <a class="social-btn" href="mailto:mirzatiji87@gmail.com">Email</a>
           <a
             class="social-btn"
             href="https://wa.me/6289526940434"
             target="_blank"
-            >💬 WhatsApp</a
+            >WhatsApp</a
           >
           <a
             class="social-btn"
             href="https://github.com/mirzatiji87-source"
             target="_blank"
-            >🐙 GitHub</a
+            >GitHub</a
           >
           <a
             class="social-btn"
             href="https://www.linkedin.com/in/mirzatiji87"
             target="_blank"
-            >💼 LinkedIn</a
+            >LinkedIn</a
           >
           <a
             class="social-btn"
             href="https://x.com/MirzaMaulanaaa3"
             target="_blank"
-            >🐦 Twitter/X</a
+            >Twitter/X</a
           >
         </div>
       </div>
       <div class="section">
         <div class="section-tag">TENTANG SAYA</div>
-        <h2 class="section-title">Siapa <span>Mirza?</span></h2>
+        <h2 class="section-title">Sedikit tentang <span>Saya</span></h2>
         <div
           style="
             display: grid;
@@ -2483,10 +2658,9 @@
                 font-size: 1rem;
               "
             >
-              Saya adalah seorang web developer yang percaya bahwa teknologi
-              dapat menjadi alat perubahan sosial. Perjalanan saya dimulai dari
-              rasa ingin tahu sederhana tentang bagaimana sebuah website bisa
-              bekerja, hingga akhirnya jatuh cinta pada dunia pemrograman.
+              Saya mulai dari rasa ingin tahu sederhana: bagaimana sebuah situs
+              bisa bekerja? Dari situ saya belajar HTML, CSS, JavaScript, lalu
+              PHP dan basis data, sambil membuat proyek kecil untuk berlatih.
             </p>
             <br />
             <p
@@ -2496,10 +2670,11 @@
                 font-size: 1rem;
               "
             >
-              Proyek EcoHouse ini adalah bukti bahwa saya tidak hanya ingin
-              membuat website yang bagus, tetapi juga yang bermanfaat. Saya
-              ingin membuktikan bahwa developer bisa berkontribusi nyata pada
-              isu lingkungan dan sosial melalui karya digital.
+              EcoHouse saya buat untuk melatih hal yang lebih sulit dari sekadar
+              tampilan: menjelaskan gagasan lingkungan dengan jujur, membuat
+              model 3D yang bisa dicoba orang, dan mengelola login serta
+              dasbor admin. Belum sempurna, dan memang itu gunanya proyek
+              belajar.
             </p>
           </div>
           <div
@@ -2522,9 +2697,9 @@
                   margin-bottom: 0.4rem;
                 "
               >
-                📍 LOKASI
+                Lokasi
               </div>
-              <div style="color: var(--eco-glow)">Indonesia 🇮🇩, Wonosobo</div>
+              <div style="color: var(--eco-glow)">Wonosobo, Indonesia</div>
             </div>
             <div
               style="
@@ -2542,10 +2717,10 @@
                   margin-bottom: 0.4rem;
                 "
               >
-                💼 STATUS
+                Status
               </div>
               <div style="color: var(--eco-glow)">
-                Open for Work & Collaboration
+                Terbuka untuk proyek dan kolaborasi
               </div>
             </div>
             <div
@@ -2564,10 +2739,10 @@
                   margin-bottom: 0.4rem;
                 "
               >
-                🎓 FOKUS
+                Fokus
               </div>
               <div style="color: var(--eco-glow)">
-                Front-End, Full-Stack, UI/UX
+                Pengembangan web: tampilan, logika, dan basis data
               </div>
             </div>
             <div
@@ -2586,9 +2761,9 @@
                   margin-bottom: 0.4rem;
                 "
               >
-                ⚡ PASSION
+                Minat
               </div>
-              <div style="color: var(--eco-glow)">Tech for Social Impact</div>
+              <div style="color: var(--eco-glow)">Teknologi untuk isu sosial dan lingkungan</div>
             </div>
           </div>
         </div>
@@ -2597,30 +2772,19 @@
       <!-- PROJECTS -->
       <div class="section" style="padding-top: 0">
         <div class="section-tag">KARYA & PROYEK</div>
-        <h2 class="section-title">What I've <span>Built</span></h2>
+        <h2 class="section-title">Proyek yang Pernah <span>Saya Buat</span></h2>
         <div class="projects-grid">
           <div class="project-card scroll-reveal" onclick="openProject(0)">
-            <div
-              class="project-thumb"
-              style="
-                background: linear-gradient(
-                  135deg,
-                  rgba(76, 175, 110, 0.2),
-                  rgba(45, 122, 62, 0.1)
-                );
-              "
-            >
-              🌿
+            <div class="project-thumb" aria-hidden="true"><span class="project-mark">ECOHOUSE</span>
               <div class="view-overlay">
-                <span class="view-overlay-icon">👁️</span>View Project →
+                Lihat proyek →
               </div>
             </div>
             <div class="project-info">
-              <h3>EcoHouse Website</h3>
+              <h3>Situs EcoHouse</h3>
               <p>
-                Website edukasi tentang rumah dari limbah plastik dengan
-                visualisasi 3D interaktif, sistem login Firebase, dan dashboard
-                admin.
+                Situs edukasi konsep rumah dari limbah plastik: model 3D
+                interaktif, login Firebase, dan dasbor admin.
               </p>
               <div class="project-tags">
                 <span class="project-tag">HTML</span
@@ -2636,26 +2800,16 @@
             style="transition-delay: 0.1s"
             onclick="openProject(1)"
           >
-            <div
-              class="project-thumb"
-              style="
-                background: linear-gradient(
-                  135deg,
-                  rgba(33, 150, 243, 0.2),
-                  rgba(13, 71, 161, 0.1)
-                );
-              "
-            >
-              🛒
+            <div class="project-thumb" aria-hidden="true"><span class="project-mark">UMKM</span>
               <div class="view-overlay">
-                <span class="view-overlay-icon">👁️</span>View Project →
+                Lihat proyek →
               </div>
             </div>
             <div class="project-info">
-              <h3>Toko Online UMKM</h3>
+              <h3>Toko Daring UMKM</h3>
               <p>
-                Platform e-commerce sederhana untuk UMKM lokal dengan fitur
-                katalog produk, keranjang belanja, dan WhatsApp checkout.
+                Toko daring sederhana untuk UMKM lokal: katalog produk, keranjang
+                belanja, dan pemesanan lewat WhatsApp.
               </p>
               <div class="project-tags">
                 <span class="project-tag">PHP</span
@@ -2669,23 +2823,13 @@
             style="transition-delay: 0.2s"
             onclick="openProject(2)"
           >
-            <div
-              class="project-thumb"
-              style="
-                background: linear-gradient(
-                  135deg,
-                  rgba(255, 152, 0, 0.2),
-                  rgba(230, 81, 0, 0.1)
-                );
-              "
-            >
-              📊
+            <div class="project-thumb" aria-hidden="true"><span class="project-mark">SISWA</span>
               <div class="view-overlay">
-                <span class="view-overlay-icon">👁️</span>View Project →
+                Lihat proyek →
               </div>
             </div>
             <div class="project-info">
-              <h3>Dashboard Siswa</h3>
+              <h3>Dasbor Nilai Siswa</h3>
               <p>
                 Sistem manajemen nilai dan absensi siswa berbasis web dengan
                 laporan otomatis dan notifikasi orang tua.
@@ -2702,26 +2846,16 @@
             style="transition-delay: 0.3s"
             onclick="openProject(3)"
           >
-            <div
-              class="project-thumb"
-              style="
-                background: linear-gradient(
-                  135deg,
-                  rgba(156, 39, 176, 0.2),
-                  rgba(74, 20, 140, 0.1)
-                );
-              "
-            >
-              🎵
+            <div class="project-thumb" aria-hidden="true"><span class="project-mark">MUSIK</span>
               <div class="view-overlay">
-                <span class="view-overlay-icon">👁️</span>View Project →
+                Lihat proyek →
               </div>
             </div>
             <div class="project-info">
-              <h3>Music Player App</h3>
+              <h3>Pemutar Musik Web</h3>
               <p>
-                Aplikasi pemutar musik berbasis web dengan fitur playlist,
-                visualizer audio, dan desain UI yang modern.
+                Pemutar musik di peramban dengan daftar putar dan visualisasi
+                audio.
               </p>
               <div class="project-tags">
                 <span class="project-tag">JavaScript</span
@@ -2735,19 +2869,9 @@
             style="transition-delay: 0.4s"
             onclick="openProject(4)"
           >
-            <div
-              class="project-thumb"
-              style="
-                background: linear-gradient(
-                  135deg,
-                  rgba(0, 150, 136, 0.2),
-                  rgba(0, 77, 64, 0.1)
-                );
-              "
-            >
-              🗺️
+            <div class="project-thumb" aria-hidden="true"><span class="project-mark">PETA</span>
               <div class="view-overlay">
-                <span class="view-overlay-icon">👁️</span>View Project →
+                Lihat proyek →
               </div>
             </div>
             <div class="project-info">
@@ -2768,26 +2892,16 @@
             style="transition-delay: 0.5s"
             onclick="openProject(5)"
           >
-            <div
-              class="project-thumb"
-              style="
-                background: linear-gradient(
-                  135deg,
-                  rgba(244, 67, 54, 0.2),
-                  rgba(183, 28, 28, 0.1)
-                );
-              "
-            >
-              ❤️
+            <div class="project-thumb" aria-hidden="true"><span class="project-mark">DONASI</span>
               <div class="view-overlay">
-                <span class="view-overlay-icon">👁️</span>View Project →
+                Lihat proyek →
               </div>
             </div>
             <div class="project-info">
-              <h3>Donasi Platform</h3>
+              <h3>Platform Donasi</h3>
               <p>
-                Platform crowdfunding untuk kampanye sosial dan lingkungan
-                dengan progress tracker dan laporan penggunaan dana.
+                Halaman penggalangan dana untuk kampanye sosial dan lingkungan,
+                lengkap dengan catatan penggunaan dana.
               </p>
               <div class="project-tags">
                 <span class="project-tag">HTML</span
@@ -2802,9 +2916,9 @@
       <!-- SKILLS -->
       <div class="section" style="padding-top: 0">
         <div class="section-tag">KEAHLIAN TEKNIS</div>
-        <h2 class="section-title">My <span>Skills</span></h2>
+        <h2 class="section-title">Keahlian <span>Saya</span></h2>
         <p class="section-desc">
-          Drag skill bubbles di bawah ini! Mereka juga bergerak sendiri. 🎯
+          Geser kotak keahlian di bawah ini — mereka juga bergerak sendiri. Persentasenya penilaian saya sendiri, bukan sertifikasi. 
         </p>
         <div class="skills-area" id="skillsArea"></div>
       </div>
@@ -2812,11 +2926,11 @@
       <!-- CONTACT -->
       <div class="section" style="padding-top: 0">
         <div class="section-tag">HUBUNGI SAYA</div>
-        <h2 class="section-title">Let's <span>Connect</span></h2>
+        <h2 class="section-title">Hubungi <span>Saya</span></h2>
         <div class="contact-grid">
           <div class="contact-info">
             <div class="contact-item scroll-reveal">
-              <div class="contact-item-icon">📧</div>
+              <div class="contact-item-icon" aria-hidden="true">@</div>
               <div class="contact-item-text">
                 <h4>Email</h4>
                 <p>mirzatiji87@gmail.com</p>
@@ -2826,7 +2940,7 @@
               class="contact-item scroll-reveal"
               style="transition-delay: 0.1s"
             >
-              <div class="contact-item-icon">💬</div>
+              <div class="contact-item-icon" aria-hidden="true">WA</div>
               <div class="contact-item-text">
                 <h4>WhatsApp</h4>
                 <p>+62 895-2694-0434</p>
@@ -2836,7 +2950,7 @@
               class="contact-item scroll-reveal"
               style="transition-delay: 0.2s"
             >
-              <div class="contact-item-icon">🐙</div>
+              <div class="contact-item-icon" aria-hidden="true">GH</div>
               <div class="contact-item-text">
                 <h4>GitHub</h4>
                 <p>github.com/mirzatiji87-source</p>
@@ -2846,7 +2960,7 @@
               class="contact-item scroll-reveal"
               style="transition-delay: 0.3s"
             >
-              <div class="contact-item-icon">💼</div>
+              <div class="contact-item-icon" aria-hidden="true">in</div>
               <div class="contact-item-text">
                 <h4>LinkedIn</h4>
                 <p>linkedin.com/in/mirzatiji87</p>
@@ -2879,15 +2993,14 @@
               style="width: 100%"
               onclick="sendMessage()"
             >
-              Kirim Pesan 🚀
+              Kirim Pesan 
             </button>
           </div>
         </div>
       </div>
       <footer>
         <p>
-          © 2025 <span>EcoHouse</span> & Portfolio <span>Mirza</span> — Dibuat
-          dengan 💚
+          © 2026 <span>EcoHouse</span> dan portofolio <span>Mirza</span> 
         </p>
       </footer>
     </div>
@@ -2901,24 +3014,17 @@
       <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
       <div style="padding-top: 5rem"></div>
       <div class="section">
-        <div class="section-tag">PETA INTERAKTIF</div>
-        <h2 class="section-title">Lokasi <span>EcoHouse</span> Indonesia</h2>
+        <div class="section-tag">PETA CONTOH LOKASI</div>
+        <h2 class="section-title">Contoh Lokasi <span>EcoHouse</span> di Indonesia</h2>
         <p class="section-desc">
-          Temukan lokasi proyek rumah dari limbah plastik yang sudah dibangun
-          dan sedang dalam pengembangan di seluruh Indonesia.
+          Titik-titik di peta ini adalah contoh lokasi untuk membayangkan
+          konsep EcoHouse di beberapa kota Indonesia. Ini ilustrasi gagasan,
+          bukan daftar proyek yang sudah terbangun.
         </p>
         <div class="map-legend">
           <div class="legend-item">
-            <div class="legend-dot" style="background: #4caf6e"></div>
-            Sudah Dibangun
-          </div>
-          <div class="legend-item">
-            <div class="legend-dot" style="background: #ff9800"></div>
-            Dalam Proses
-          </div>
-          <div class="legend-item">
-            <div class="legend-dot" style="background: #2196f3"></div>
-            Rencana
+            <div class="legend-dot" style="background: #2d7a3e"></div>
+            Contoh lokasi (ilustrasi konsep)
           </div>
         </div>
         <div id="map-leaflet"></div>
@@ -2926,7 +3032,7 @@
       </div>
       <footer>
         <p>
-          © 2025 <span>EcoHouse</span> —
+          © 2026 <span>EcoHouse</span> —
           <span>Sampah hari ini, rumah untuk masa depan.</span>
         </p>
       </footer>
@@ -2937,13 +3043,13 @@
       <div style="padding-top: 5rem"></div>
       <div id="blogListView" class="blog-list-view">
         <div class="section">
-          <div class="section-tag">BLOG & ARTIKEL</div>
-          <h2 class="section-title">Insights & <span>Edukasi</span></h2>
+          <div class="section-tag">ARTIKEL</div>
+          <h2 class="section-title">Artikel dan <span>Edukasi</span></h2>
           <div class="blog-search">
             <input
               type="text"
               id="blogSearchInput"
-              placeholder="🔍 Cari artikel..."
+              placeholder="Cari artikel…"
               oninput="filterBlog()"
             />
           </div>
@@ -2958,16 +3064,16 @@
               class="filter-btn"
               onclick="filterByTag('lingkungan', this)"
             >
-              🌿 Lingkungan
+              Lingkungan
             </button>
             <button class="filter-btn" onclick="filterByTag('material', this)">
-              🧱 Material
+              Material
             </button>
             <button class="filter-btn" onclick="filterByTag('inovasi', this)">
-              💡 Inovasi
+              Inovasi
             </button>
             <button class="filter-btn" onclick="filterByTag('kesehatan', this)">
-              🏥 Kesehatan
+              Kesehatan
             </button>
           </div>
           <div class="blog-grid" id="blogGrid"></div>
@@ -2981,7 +3087,7 @@
       </div>
       <footer>
         <p>
-          © 2025 <span>EcoHouse</span> —
+          © 2026 <span>EcoHouse</span> —
           <span>Sampah hari ini, rumah untuk masa depan.</span>
         </p>
       </footer>
@@ -2991,20 +3097,20 @@
     <div class="modal-overlay" id="loginModal">
       <div class="modal modal-wrap">
         <button class="modal-close" onclick="closeLogin()">×</button>
-        <h2>Selamat Datang 👋</h2>
-        <p>Login atau buat akun untuk akses penuh.</p>
+        <h2>Masuk ke EcoHouse </h2>
+        <p>Masuk atau buat akun untuk mencoba fitur EcoHouse.</p>
         <div class="form-tabs">
           <button class="form-tab active" onclick="switchTab('login', this)">
-            Login
+            Masuk
           </button>
           <button class="form-tab" onclick="switchTab('register', this)">
-            Register
+            Daftar
           </button>
         </div>
         <div id="msgBox" class="msg-box"></div>
         <div id="loginForm">
           <div class="form-group">
-            <label>EMAIL</label
+            <label>Email</label
             ><input
               type="email"
               id="loginEmail"
@@ -3012,7 +3118,7 @@
             />
           </div>
           <div class="form-group">
-            <label>PASSWORD</label
+            <label>Kata sandi</label
             ><input type="password" id="loginPass" placeholder="••••••••" />
           </div>
           <button
@@ -3031,19 +3137,19 @@
               text-align: center;
             "
           >
-            Belum punya akun? Klik tab Register di atas.<br />
+            Belum punya akun? Klik tab Daftar di atas.<br />
             <span style="color: var(--eco-bright)"
-              >✅ Data tersimpan permanen di Firebase</span
+              >Data akun tersimpan di Firebase</span
             >
           </p>
         </div>
         <div id="registerForm" style="display: none">
           <div class="form-group">
-            <label>NAMA LENGKAP</label
+            <label>Nama lengkap</label
             ><input type="text" id="regName" placeholder="Nama kamu" />
           </div>
           <div class="form-group">
-            <label>EMAIL</label
+            <label>Email</label
             ><input
               type="email"
               id="regEmail"
@@ -3051,7 +3157,7 @@
             />
           </div>
           <div class="form-group">
-            <label>PASSWORD</label
+            <label>Kata sandi</label
             ><input
               type="password"
               id="regPass"
@@ -3059,10 +3165,10 @@
             />
           </div>
           <div class="form-group">
-            <label>ROLE</label>
+            <label>Peran</label>
             <select id="regRole">
-              <option value="viewer">👁️ Penonton (Viewer)</option>
-              <option value="admin">⚙️ Admin</option>
+              <option value="viewer">Penonton</option>
+              <option value="admin">Admin</option>
             </select>
           </div>
           <button
@@ -3071,13 +3177,13 @@
             id="registerSubmitBtn"
             onclick="doRegister()"
           >
-            Daftar Sekarang →
+            Buat Akun →
           </button>
         </div>
       </div>
     </div>
 
-    <!-- ✅ PROJECT DETAIL MODAL -->
+    <!-- PROJECT DETAIL MODAL -->
     <div
       class="project-modal-overlay"
       id="projectModal"
@@ -3085,7 +3191,7 @@
     >
       <div class="project-modal-box">
         <button class="project-modal-close" onclick="closeProjectModalBtn()">
-          ✕
+          
         </button>
         <div class="project-modal-thumb" id="pmThumb"></div>
         <div class="project-modal-body">
@@ -3104,7 +3210,7 @@
     <!-- ══ DASHBOARD ══ -->
     <div id="dashboard-page">
       <div class="dash-header">
-        <div class="dash-logo">⚙️ Dashboard EcoHouse</div>
+        <div class="dash-logo">Dasbor EcoHouse</div>
         <div style="display: flex; gap: 1rem; align-items: center">
           <div class="dash-user">
             <div class="dash-avatar" id="dashAvatar">A</div>
@@ -3112,7 +3218,7 @@
             <span id="dashRoleBadge" class="role-badge role-admin">admin</span>
           </div>
           <button class="action-btn del" onclick="closeDashboard()">
-            ✕ Keluar
+            Keluar
           </button>
         </div>
       </div>
@@ -3122,27 +3228,27 @@
             class="dash-nav-item active"
             onclick="showDashSection('overview', this)"
           >
-            <span>📊</span> Overview
+            Ringkasan
           </div>
           <div class="dash-nav-item" onclick="showDashSection('konten', this)">
-            <span>📝</span> Kelola Konten
+            Kelola Konten
           </div>
           <div class="dash-nav-item" onclick="showDashSection('users', this)">
-            <span>👥</span> Pengguna
+            Pengguna
           </div>
           <div class="dash-nav-item" onclick="showDashSection('upload', this)">
-            <span>🖼️</span> Upload Media
+            Unggah Media
           </div>
           <div
             class="dash-nav-item"
             onclick="showDashSection('settings', this)"
           >
-            <span>⚙️</span> Pengaturan
+            Pengaturan
           </div>
         </div>
         <div class="dash-content">
           <div class="dash-section active" id="dash-overview">
-            <div class="dash-title">📊 Overview</div>
+            <div class="dash-title">Ringkasan</div>
             <div class="dash-cards">
               <div class="dash-card">
                 <div class="num" id="totalUsers">—</div>
@@ -3176,7 +3282,7 @@
                   font-size: 1rem;
                 "
               >
-                🕐 Aktivitas Terbaru
+                Aktivitas terakhir
               </h3>
               <div
                 id="activityLog"
@@ -3185,7 +3291,7 @@
             </div>
           </div>
           <div class="dash-section" id="dash-konten">
-            <div class="dash-title">📝 Kelola Konten</div>
+            <div class="dash-title">Kelola Konten</div>
             <div class="dash-form">
               <h3>Edit Konten Edukasi</h3>
               <div class="form-group">
@@ -3207,7 +3313,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
                 ><select>
                   <option>Edukasi</option>
                   <option>Material</option>
-                  <option>Portfolio</option>
+                  <option>Portofolio</option>
                 </select>
               </div>
               <button
@@ -3215,12 +3321,12 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
                 style="margin-top: 0.5rem"
                 onclick="saveContent()"
               >
-                💾 Simpan Perubahan
+                Simpan Perubahan
               </button>
             </div>
           </div>
           <div class="dash-section" id="dash-users">
-            <div class="dash-title">👥 Manajemen Pengguna</div>
+            <div class="dash-title">Kelola Pengguna</div>
             <div
               style="
                 background: var(--card-bg);
@@ -3235,7 +3341,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
                     <th>NAMA</th>
                     <th>EMAIL</th>
                     <th>ROLE</th>
-                    <th>STATUS</th>
+                    <th>Status</th>
                     <th>AKSI</th>
                   </tr>
                 </thead>
@@ -3245,7 +3351,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
                       colspan="5"
                       style="text-align: center; color: var(--text-muted)"
                     >
-                      Loading data pengguna...
+                      Memuat data pengguna…
                     </td>
                   </tr>
                 </tbody>
@@ -3253,9 +3359,9 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
             </div>
           </div>
           <div class="dash-section" id="dash-upload">
-            <div class="dash-title">🖼️ Upload Media</div>
+            <div class="dash-title">Unggah Media</div>
             <div class="dash-form">
-              <h3>Upload Gambar Rumah</h3>
+              <h3>Unggah Gambar Rumah</h3>
               <div
                 style="
                   border: 2px dashed rgba(76, 175, 110, 0.3);
@@ -3269,7 +3375,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
                 onmouseleave="this.style.borderColor = 'rgba(76,175,110,0.3)'"
                 onclick="document.getElementById('fileInput').click()"
               >
-                <div style="font-size: 3rem; margin-bottom: 1rem">📁</div>
+                <div class="upload-mark" aria-hidden="true">UNGGAH</div>
                 <div style="color: var(--eco-bright); font-weight: 600">
                   Klik untuk pilih file
                 </div>
@@ -3294,7 +3400,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
             </div>
           </div>
           <div class="dash-section" id="dash-settings">
-            <div class="dash-title">⚙️ Pengaturan Website</div>
+            <div class="dash-title">Pengaturan Situs</div>
             <div class="dash-form">
               <h3>Informasi Umum</h3>
               <div class="form-group">
@@ -3317,7 +3423,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
                 style="margin-top: 0.5rem"
                 onclick="saveSettings()"
               >
-                💾 Simpan Pengaturan
+                Simpan Pengaturan
               </button>
             </div>
           </div>
@@ -3327,7 +3433,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
 
     <!-- TOAST -->
     <div class="toast" id="toast">
-      <span id="toastIcon">✅</span><span id="toastMsg">Berhasil!</span>
+      <span id="toastIcon" aria-hidden="true">✓</span><span id="toastMsg">Berhasil!</span>
     </div>
 
     <script>
@@ -3336,44 +3442,44 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
       // ════════════════════════════════════════
       const projectsData = [
         {
-          emoji: "🌿",
-          bg: "linear-gradient(135deg,rgba(76,175,110,0.3),rgba(45,122,62,0.15))",
-          title: "EcoHouse Website",
+          mark: "ECOHOUSE",
+          bg: "#1a3a20",
+          title: "Situs EcoHouse",
           tags: ["HTML", "CSS", "JavaScript", "Three.js", "Firebase"],
-          desc: "Website edukasi tentang rumah dari limbah plastik dengan visualisasi 3D interaktif menggunakan Three.js. Dilengkapi sistem login Firebase multi-role (Admin & Viewer), dashboard admin lengkap, peta interaktif, blog dengan filter & search, serta dark/light mode.",
+          desc: "Situs edukasi konsep rumah dari limbah plastik: model 3D interaktif (Three.js), login Firebase dengan peran admin dan penonton, dasbor admin, peta contoh lokasi, artikel dengan pencarian dan filter kategori, serta mode gelap dan terang.",
           features: [
             "Visualisasi rumah 3D interaktif (drag, zoom, auto-rotate)",
-            "Sistem login & register dengan Firebase Auth (data permanen)",
-            "Dashboard admin: manajemen konten, user, upload media",
-            "Peta Leaflet.js dengan 8 lokasi EcoHouse Indonesia",
-            "Blog artikel dengan search, filter kategori & halaman detail",
-            "Dark/Light mode toggle",
-            "Skill bubbles draggable & floating animasi",
-            "Fully responsive untuk mobile & desktop",
+            "Login dan daftar akun dengan Firebase Auth",
+            "Dasbor admin: kelola konten, pengguna, dan unggahan media",
+            "Peta Leaflet.js dengan contoh lokasi di Indonesia",
+            "Artikel dengan pencarian, filter kategori, dan halaman detail",
+            "Mode gelap dan terang",
+            "Kotak keahlian yang bisa digeser dan bergerak sendiri",
+            "Responsif untuk ponsel dan desktop",
           ],
           link: "#",
           github: "https://github.com/mirzatiji87-source",
         },
         {
-          emoji: "🛒",
-          bg: "linear-gradient(135deg,rgba(33,150,243,0.3),rgba(13,71,161,0.15))",
-          title: "Toko Online UMKM",
+          mark: "UMKM",
+          bg: "#223d26",
+          title: "Toko Daring UMKM",
           tags: ["PHP", "MySQL", "Bootstrap", "jQuery", "WhatsApp API"],
-          desc: "Platform e-commerce sederhana yang dirancang khusus untuk UMKM lokal.",
+          desc: "Toko daring sederhana untuk UMKM lokal.",
           features: [
             "Katalog produk dengan kategori & filter harga",
-            "Keranjang belanja dengan update real-time",
-            "WhatsApp checkout — pesan langsung ke penjual",
+            "Keranjang belanja yang langsung terbarui",
+            "Pemesanan lewat WhatsApp langsung ke penjual",
             "Panel admin untuk kelola produk & pesanan",
-            "Desain mobile-first & responsif",
+            "Tampilan responsif, diutamakan untuk ponsel",
           ],
           link: "#",
           github: "https://github.com/mirzatiji87-source",
         },
         {
-          emoji: "📊",
-          bg: "linear-gradient(135deg,rgba(255,152,0,0.3),rgba(230,81,0,0.15))",
-          title: "Dashboard Siswa",
+          mark: "SISWA",
+          bg: "#2a452c",
+          title: "Dasbor Nilai Siswa",
           tags: ["PHP", "Chart.js", "MySQL", "Bootstrap", "AJAX"],
           desc: "Sistem manajemen akademik berbasis web untuk guru mencatat nilai & absensi siswa.",
           features: [
@@ -3387,49 +3493,49 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
           github: "https://github.com/mirzatiji87-source",
         },
         {
-          emoji: "🎵",
-          bg: "linear-gradient(135deg,rgba(156,39,176,0.3),rgba(74,20,140,0.15))",
-          title: "Music Player App",
+          mark: "MUSIK",
+          bg: "#1e3a2a",
+          title: "Pemutar Musik Web",
           tags: ["JavaScript", "Web Audio API", "CSS", "Canvas"],
-          desc: "Aplikasi pemutar musik berbasis web dengan antarmuka modern, pure vanilla JS.",
+          desc: "Pemutar musik di peramban, ditulis dengan JavaScript murni.",
           features: [
-            "Visualizer audio berbasis Canvas API real-time",
-            "Playlist management: tambah, hapus, reorder lagu",
-            "Equalizer 5-band yang bisa dikustomisasi",
-            "Mode shuffle, repeat, & crossfade",
-            "Support drag & drop file audio",
+            "Visualisasi audio langsung berbasis Canvas API",
+            "Kelola daftar putar: tambah, hapus, urutkan lagu",
+            "Equalizer 5 band yang bisa diatur",
+            "Mode acak, ulang, dan crossfade",
+            "Seret dan letakkan berkas audio",
           ],
           link: "#",
           github: "https://github.com/mirzatiji87-source",
         },
         {
-          emoji: "🗺️",
-          bg: "linear-gradient(135deg,rgba(0,150,136,0.3),rgba(0,77,64,0.15))",
+          mark: "PETA",
+          bg: "#274434",
           title: "Peta Wisata Lokal",
           tags: ["Leaflet.js", "PHP", "MySQL", "API", "CSS"],
-          desc: "Web app peta interaktif untuk menemukan destinasi wisata tersembunyi di Jawa Tengah.",
+          desc: "Peta interaktif tempat wisata di Jawa Tengah.",
           features: [
-            "Peta interaktif Leaflet.js dengan 50+ lokasi wisata",
+            "Peta interaktif Leaflet.js berisi lokasi wisata",
             "Filter berdasarkan kategori: alam, kuliner, budaya",
             "Sistem ulasan & rating dari komunitas",
-            "Upload foto oleh pengguna terdaftar",
-            "Geolocation untuk temukan wisata terdekat",
+            "Unggah foto oleh pengguna terdaftar",
+            "Lokasi pengguna untuk menemukan wisata terdekat",
           ],
           link: "#",
           github: "https://github.com/mirzatiji87-source",
         },
         {
-          emoji: "❤️",
-          bg: "linear-gradient(135deg,rgba(244,67,54,0.3),rgba(183,28,28,0.15))",
-          title: "Donasi Platform",
+          mark: "DONASI",
+          bg: "#31452a",
+          title: "Platform Donasi",
           tags: ["HTML", "PHP", "MySQL", "Midtrans", "Chart.js"],
-          desc: "Platform crowdfunding untuk kampanye sosial dan lingkungan dengan integrasi payment gateway.",
+          desc: "Halaman penggalangan dana untuk kampanye sosial dan lingkungan.",
           features: [
-            "Progress bar donasi real-time per kampanye",
-            "Integrasi payment gateway Midtrans",
+            "Batang kemajuan donasi per kampanye",
+            "Pembayaran lewat Midtrans",
             "Laporan penggunaan dana yang transparan & publik",
             "Sistem verifikasi kampanye oleh admin",
-            "Notifikasi email otomatis ke donatur",
+            "Pemberitahuan email ke donatur",
           ],
           link: "#",
           github: "https://github.com/mirzatiji87-source",
@@ -3441,7 +3547,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
         if (!p) return;
         document.getElementById("pmThumb").style.background = p.bg;
         document.getElementById("pmThumb").innerHTML =
-          `<span style="font-size:5rem;position:relative;z-index:1">${p.emoji}</span>`;
+          `<span class="project-modal-mark">${p.mark}</span>`;
         document.getElementById("pmTitle").textContent = p.title;
         document.getElementById("pmDesc").textContent = p.desc;
         document.getElementById("pmTags").innerHTML = p.tags
@@ -3451,7 +3557,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
           .map((f) => `<li>${f}</li>`)
           .join("");
         document.getElementById("pmActions").innerHTML =
-          `<button class="btn-primary" onclick="showToast('Demo sedang dalam pengembangan 🚀')">🔗 Live Demo</button><a class="btn-secondary" href="${p.github}" target="_blank" style="display:inline-flex;align-items:center;gap:.5rem;text-decoration:none">🐙 GitHub</a>`;
+          `<button class="btn-primary" onclick="showToast('Demo langsung belum tersedia.')">Demo langsung</button><a class="btn-secondary" href="${p.github}" target="_blank" style="display:inline-flex;align-items:center;gap:.5rem;text-decoration:none">GitHub</a>`;
         document.getElementById("projectModal").classList.add("show");
         document.body.style.overflow = "hidden";
       }
@@ -3465,7 +3571,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
       }
 
       // ════════════════════════════════════════
-      // ✅ FIREBASE AUTH FUNCTIONS
+      // FIREBASE AUTH FUNCTIONS
       // ════════════════════════════════════════
       let currentUser = null;
       let activities = [];
@@ -3480,7 +3586,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
         } else {
           document.getElementById("dashBtn").style.display = "none";
         }
-        showToast(`Selamat datang, ${userData.name}! 🎉`);
+        showToast(`Selamat datang, ${userData.name}.`);
       }
 
       function updateUIAfterLogout() {
@@ -3524,7 +3630,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
         const email = document.getElementById("loginEmail").value.trim();
         const pass = document.getElementById("loginPass").value;
         if (!email || !pass) {
-          showMsg("Email dan password wajib diisi!", "error");
+          showMsg("Email dan kata sandi wajib diisi.", "error");
           return;
         }
         const btn = document.getElementById("loginSubmitBtn");
@@ -3533,15 +3639,15 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
         try {
           await window._fbSignIn(window._fbAuth, email, pass);
           closeLogin();
-          addActivity(`Login berhasil: ${email}`);
+          addActivity(`Berhasil masuk: ${email}`);
         } catch (err) {
-          let msg = "Login gagal!";
+          let msg = "Gagal masuk.";
           if (
             err.code === "auth/user-not-found" ||
             err.code === "auth/wrong-password" ||
             err.code === "auth/invalid-credential"
           )
-            msg = "Email atau password salah!";
+            msg = "Email atau kata sandi salah.";
           else if (err.code === "auth/too-many-requests")
             msg = "Terlalu banyak percobaan. Coba lagi nanti.";
           showMsg(msg, "error");
@@ -3557,11 +3663,11 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
         const pass = document.getElementById("regPass").value;
         const role = document.getElementById("regRole").value;
         if (!name || !email || !pass) {
-          showMsg("Semua field wajib diisi!", "error");
+          showMsg("Semua kolom wajib diisi.", "error");
           return;
         }
         if (pass.length < 6) {
-          showMsg("Password minimal 6 karakter!", "error");
+          showMsg("Kata sandi minimal 6 karakter.", "error");
           return;
         }
         const btn = document.getElementById("registerSubmitBtn");
@@ -3579,26 +3685,26 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
               createdAt: new Date().toISOString(),
             },
           );
-          addActivity(`User baru terdaftar: ${name} (${role})`);
-          showMsg("Akun berhasil dibuat! ✅", "success");
+          addActivity(`Pengguna baru terdaftar: ${name} (${role})`);
+          showMsg("Akun berhasil dibuat.", "success");
           closeLogin();
         } catch (err) {
-          let msg = "Registrasi gagal!";
+          let msg = "Pendaftaran gagal.";
           if (err.code === "auth/email-already-in-use")
-            msg = "Email sudah terdaftar!";
+            msg = "Email sudah terdaftar.";
           else if (err.code === "auth/invalid-email")
-            msg = "Format email tidak valid!";
+            msg = "Format email tidak valid.";
           showMsg(msg, "error");
         } finally {
-          btn.innerHTML = "Daftar Sekarang →";
+          btn.innerHTML = "Buat Akun →";
           btn.disabled = false;
         }
       }
 
       async function doLogout() {
         await window._fbSignOut(window._fbAuth);
-        showToast("Berhasil logout. Sampai jumpa! 👋");
-        addActivity("User logout");
+        showToast("Sudah keluar. Sampai jumpa.");
+        addActivity("Pengguna keluar");
       }
 
       // ════════════════════════════════════════
@@ -3606,7 +3712,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
       // ════════════════════════════════════════
       function openDashboard() {
         if (!currentUser || currentUser.role !== "admin") {
-          showToast("Hanya admin yang bisa akses dashboard!", "⚠️");
+          showToast("Hanya admin yang bisa akses dasbor.", "!");
           return;
         }
         document.getElementById("dashAvatar").textContent = currentUser.name
@@ -3655,7 +3761,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
                 <td>${u.email}</td>
                 <td><span class="role-badge ${u.role === "admin" ? "role-admin" : "role-viewer"}">${u.role}</span></td>
                 <td><span style="color:#4caf6e;font-size:.8rem">● Aktif</span></td>
-                <td><button class="action-btn" onclick="showToast('Edit: ${u.name}','✏️')">Edit</button></td>
+                <td><button class="action-btn" onclick="showToast('Edit: ${u.name}','✓')">Edit</button></td>
               </tr>
             `,
               )
@@ -3675,11 +3781,11 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
         addActivity(
           `Konten diperbarui: "${document.getElementById("contentTitle").value}"`,
         );
-        showToast("Konten berhasil disimpan! 💾");
+        showToast("Konten berhasil disimpan.");
       }
       function saveSettings() {
-        addActivity("Pengaturan website diperbarui");
-        showToast("Pengaturan tersimpan! ⚙️");
+        addActivity("Pengaturan situs diperbarui");
+        showToast("Pengaturan tersimpan.");
       }
       function previewImage(input) {
         const file = input.files[0];
@@ -3687,11 +3793,11 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
         const reader = new FileReader();
         reader.onload = (e) => {
           document.getElementById("previewArea").innerHTML =
-            `<img src="${e.target.result}" style="max-width:100%;border-radius:10px;border:1px solid rgba(76,175,110,.2)"><p style="font-size:.8rem;color:var(--eco-bright);margin-top:.5rem">✅ ${file.name} siap diupload</p>`;
+            `<img src="${e.target.result}" style="max-width:100%;border-radius:10px;border:1px solid rgba(76,175,110,.2)"><p style="font-size:.8rem;color:var(--eco-bright);margin-top:.5rem">${file.name} siap diunggah</p>`;
         };
         reader.readAsDataURL(file);
-        addActivity(`Media diupload: ${file.name}`);
-        showToast("Gambar berhasil dipilih! 🖼️");
+        addActivity(`Media diunggah: ${file.name}`);
+        showToast("Gambar berhasil dipilih.");
       }
       function addActivity(text) {
         activities.unshift({
@@ -3706,7 +3812,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
           ? activities
               .map(
                 (a) =>
-                  `<div style="display:flex;justify-content:space-between;align-items:center;font-size:.85rem;padding:.5rem .75rem;border-radius:8px;background:rgba(76,175,110,0.05)"><span style="color:var(--eco-glow)">🟢 ${a.text}</span><span style="color:var(--text-muted);font-size:.75rem">${a.time}</span></div>`,
+                  `<div style="display:flex;justify-content:space-between;align-items:center;font-size:.85rem;padding:.5rem .75rem;border-radius:8px;background:rgba(76,175,110,0.05)"><span style="color:var(--eco-glow)">• ${a.text}</span><span style="color:var(--text-muted);font-size:.75rem">${a.time}</span></div>`,
               )
               .join("")
           : "<div style='color:var(--text-muted);font-size:.85rem'>Belum ada aktivitas.</div>";
@@ -3714,7 +3820,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
 
       // TOAST
       let toastTimer = null;
-      function showToast(msg, icon = "✅") {
+      function showToast(msg, icon = "✓") {
         const t = document.getElementById("toast");
         document.getElementById("toastIcon").textContent = icon;
         document.getElementById("toastMsg").textContent = msg;
@@ -3723,7 +3829,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
         toastTimer = setTimeout(() => t.classList.remove("show"), 3000);
       }
       function sendMessage() {
-        showToast("Pesan terkirim! Mirza akan segera membalas. 🚀");
+        showToast("Pesan terkirim. Mirza akan membalas secepatnya.");
       }
 
       // NAV & PAGE
@@ -3761,9 +3867,9 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
         isDark = !isDark;
         document.body.classList.toggle("light-mode", !isDark);
         document.getElementById("themeToggle").textContent = isDark
-          ? "🌙"
-          : "☀️";
-        showToast(isDark ? "Dark mode aktif 🌙" : "Light mode aktif ☀️");
+          ? "Terang"
+          : "Gelap";
+        showToast(isDark ? "Mode gelap aktif." : "Mode terang aktif.");
       }
 
       // THREE.JS
@@ -4011,32 +4117,32 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
 
       // SKILLS
       const skillsData = [
-        { name: "HTML", icon: "🌐", pct: "95%", dur: "3.5s", delay: "0s" },
-        { name: "CSS", icon: "🎨", pct: "90%", dur: "4.2s", delay: "0.5s" },
+        { name: "HTML", icon: "", pct: "95%", dur: "3.5s", delay: "0s" },
+        { name: "CSS", icon: "", pct: "90%", dur: "4.2s", delay: "0.5s" },
         {
           name: "JavaScript",
-          icon: "⚡",
+          icon: "",
           pct: "85%",
           dur: "3.8s",
           delay: "1s",
         },
-        { name: "PHP", icon: "🐘", pct: "78%", dur: "4.5s", delay: "0.8s" },
-        { name: "MySQL", icon: "🗄️", pct: "75%", dur: "3.2s", delay: "1.5s" },
+        { name: "PHP", icon: "", pct: "78%", dur: "4.5s", delay: "0.8s" },
+        { name: "MySQL", icon: "", pct: "75%", dur: "3.2s", delay: "1.5s" },
         {
           name: "Three.js",
-          icon: "🎲",
+          icon: "",
           pct: "65%",
           dur: "4.8s",
           delay: "0.3s",
         },
         {
           name: "Firebase",
-          icon: "🔥",
+          icon: "",
           pct: "70%",
           dur: "3.6s",
           delay: "1.2s",
         },
-        { name: "Bootstrap", icon: "📱", pct: "88%", dur: "4s", delay: "0.7s" },
+        { name: "Bootstrap", icon: "", pct: "88%", dur: "4s", delay: "0.7s" },
       ];
       function initSkills() {
         const area = document.getElementById("skillsArea");
@@ -4047,7 +4153,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
           const el = document.createElement("div");
           el.className = "skill-bubble";
           el.style.cssText = `--dur:${s.dur};--delay:${s.delay};left:${Math.random() * (aW - 110)}px;top:${Math.random() * (aH - 90)}px;`;
-          el.innerHTML = `<span class="skill-icon">${s.icon}</span><span class="skill-name">${s.name}</span><span class="skill-pct">${s.pct}</span>`;
+          el.innerHTML = `<span class="skill-name">${s.name}</span><span class="skill-pct">${s.pct}</span>`;
           makeDraggable(el, area);
           area.appendChild(el);
         });
@@ -4107,66 +4213,66 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
         {
           lat: -6.2088,
           lng: 106.8456,
-          title: "EcoHouse Jakarta Selatan",
-          desc: "Rumah percontohan pertama dari 14.000 botol PET. Dihuni sejak 2023.",
-          tag: "Sudah Dibangun",
+          title: "Contoh: Jakarta Selatan",
+          desc: "Contoh skenario rumah konsep dari botol PET di kawasan padat penduduk.",
+          tag: "Contoh lokasi",
           color: "#4caf6e",
         },
         {
           lat: -7.2504,
           lng: 112.7688,
-          title: "Komunitas EcoHouse Surabaya",
-          desc: "Kluster 5 unit rumah plastik di kawasan Gubeng.",
-          tag: "Sudah Dibangun",
+          title: "Contoh: Surabaya",
+          desc: "Contoh skenario beberapa unit rumah konsep dalam satu lingkungan.",
+          tag: "Contoh lokasi",
           color: "#4caf6e",
         },
         {
           lat: -6.9175,
           lng: 107.6191,
-          title: "EcoHouse Bandung Pilot",
-          desc: "Proyek kolaborasi dengan ITB, saat ini dalam tahap konstruksi aktif.",
-          tag: "Dalam Proses",
-          color: "#ff9800",
+          title: "Contoh: Bandung",
+          desc: "Contoh skenario uji coba bersama kampus atau komunitas setempat.",
+          tag: "Contoh lokasi",
+          color: "#2d7a3e",
         },
         {
           lat: -7.7956,
           lng: 110.3695,
-          title: "Rumah Hijau Yogyakarta",
-          desc: "Program sosial bersama Dinas Perumahan DIY.",
-          tag: "Dalam Proses",
-          color: "#ff9800",
+          title: "Contoh: Yogyakarta",
+          desc: "Contoh skenario program perumahan sosial berbasis material daur ulang.",
+          tag: "Contoh lokasi",
+          color: "#2d7a3e",
         },
         {
           lat: -8.65,
           lng: 115.2167,
-          title: "EcoHouse Bali Eco Village",
-          desc: "Konsep eco-village wisata dengan seluruh bangunan dari bahan daur ulang.",
-          tag: "Rencana",
-          color: "#2196f3",
+          title: "Contoh: Bali",
+          desc: "Contoh skenario kawasan wisata kecil dari bahan daur ulang.",
+          tag: "Contoh lokasi",
+          color: "#2d7a3e",
         },
         {
           lat: -5.1477,
           lng: 119.4327,
-          title: "EcoHouse Makassar",
-          desc: "Proyek perumahan sosial di kawasan pesisir.",
-          tag: "Dalam Proses",
-          color: "#ff9800",
+          title: "Contoh: Makassar",
+          desc: "Contoh skenario rumah konsep di kawasan pesisir.",
+          tag: "Contoh lokasi",
+          color: "#2d7a3e",
         },
         {
           lat: -3.7928,
           lng: 102.2608,
-          title: "Pilot Project Bengkulu",
-          desc: "Kolaborasi dengan komunitas bank sampah lokal.",
-          tag: "Rencana",
-          color: "#2196f3",
+          title: "Contoh: Bengkulu",
+          desc: "Contoh skenario kerja sama dengan bank sampah lokal untuk pasokan plastik.",
+          tag: "Contoh lokasi",
+          color: "#2d7a3e",
         },
         {
           lat: 1.4748,
           lng: 124.8421,
-          title: "EcoHouse Manado",
-          desc: "Pengolahan sampah plastik wisata bahari menjadi material bangunan.",
-          tag: "Rencana",
-          color: "#2196f3",
+          title: "Contoh: Manado",
+          desc: "Contoh skenario mengolah sampah plastik kawasan wisata bahari jadi material.",
+          tag: "Contoh lokasi",
+          color: "#2d7a3e",
         },
       ];
       function initMap() {
@@ -4211,74 +4317,74 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
         {
           id: 1,
           tag: "lingkungan",
-          cat: "🌿 Lingkungan",
+          cat: "Lingkungan",
           date: "15 Mar 2025",
-          emoji: "🌊",
+          mark: "01",
           color: "rgba(33,150,243,0.2)",
-          title: "Darurat Plastik: Mengapa Laut Indonesia Terancam?",
+          title: "Kenapa Laut Indonesia Tertekan Sampah Plastik?",
           excerpt:
             "Setiap tahun, jutaan ton plastik berakhir di lautan kita. Bagaimana ini bisa terjadi?",
-          content: `<p>Indonesia adalah negara kepulauan dengan garis pantai terpanjang kedua di dunia. Sayangnya, kita juga menjadi salah satu penyumbang sampah plastik terbesar ke lautan.</p><h3>Berapa Banyak Plastik yang Masuk ke Laut?</h3><p>Studi terbaru menunjukkan Indonesia membuang sekitar 1,29 juta ton plastik ke laut setiap tahunnya.</p><h3>Solusi: Ekonomi Sirkular Plastik</h3><p>Salah satu solusi paling inovatif adalah mengubah plastik menjadi material bangunan seperti yang dilakukan EcoHouse.</p>`,
+          content: `<p>Indonesia adalah negara kepulauan dengan garis pantai yang sangat panjang. Sayangnya, kita juga termasuk penyumbang besar sampah plastik ke lautan.</p><h3>Berapa Banyak Plastik yang Masuk ke Laut?</h3><p>Perkiraan jumlah plastik yang masuk ke laut berbeda antarstudi, tetapi arahnya sama: jutaan ton sampah plastik belum terkelola dengan baik setiap tahun.</p><h3>Solusi: Ekonomi Sirkular Plastik</h3><p>Salah satu arah yang dicoba di berbagai tempat adalah mengubah plastik bekas menjadi material bangunan — gagasan yang dibahas EcoHouse di situs ini.</p>`,
         },
         {
           id: 2,
           tag: "kesehatan",
-          cat: "🏥 Kesehatan",
+          cat: "Kesehatan",
           date: "8 Mar 2025",
-          emoji: "🧬",
+          mark: "02",
           color: "rgba(156,39,176,0.2)",
           title: "Mikroplastik dalam Tubuh Kita: Seberapa Berbahaya?",
           excerpt:
-            "Penelitian terbaru menemukan mikroplastik dalam darah, paru-paru, bahkan ASI manusia.",
-          content: `<p>Bayangkan setiap hari Anda menelan plastik setara satu kartu kredit. Penelitian WHO menyatakan rata-rata manusia mengonsumsi 5 gram plastik per minggu.</p><h3>Dampak Kesehatan</h3><ul><li>Gangguan sistem endokrin</li><li>Peradangan pada jaringan tubuh</li><li>Potensi karsinogenik</li></ul>`,
+            "Sejumlah penelitian melaporkan mikroplastik ditemukan di tubuh manusia; dampak pastinya masih diteliti.",
+          content: `<p>Angka yang sering dikutip — manusia menelan plastik setara satu kartu kredit per minggu — masih diperdebatkan peneliti. Yang lebih aman disimpulkan: mikroplastik ada di air, makanan, dan udara, dan kita belum tahu persis dampak jangka panjangnya.</p><h3>Kesehatan</h3><ul><li>Gangguan sistem endokrin</li><li>Peradangan pada jaringan tubuh</li><li>Potensi karsinogenik</li></ul>`,
         },
         {
           id: 3,
           tag: "material",
-          cat: "🧱 Material",
+          cat: "Material",
           date: "1 Mar 2025",
-          emoji: "🔬",
+          mark: "03",
           color: "rgba(255,152,0,0.2)",
-          title: "Teknologi Bata Plastik: Lebih Kuat dari Beton?",
+          title: "Bata Botol Plastik: Cara Kerja dan Batasnya",
           excerpt:
-            "Bagaimana cara mengubah botol PET menjadi bata yang lebih ringan dan lebih murah?",
-          content: `<p>Botol PET bekas diisi penuh dengan pasir yang dipadatkan, kemudian disusun seperti bata biasa.</p><h3>Keunggulan Teknis</h3><ul><li>Kekuatan tekan: 17x lebih kuat dari bata konvensional</li><li>Insulasi termal: mengurangi panas dalam ruangan hingga 30%</li><li>Anti-gempa dan tahan air</li></ul>`,
+            "Bagaimana botol PET bekas disusun menjadi dinding, dan apa yang belum terbukti?",
+          content: `<p>Botol PET bekas diisi penuh dengan pasir yang dipadatkan, kemudian disusun seperti bata biasa.</p><h3>Keunggulan Teknis</h3><ul><li>Kekuatan tekan harus diuji per desain; jangan percaya angka tanpa laporan uji</li><li>Rongga udara di botol berpotensi membantu insulasi panas</li><li>Plastik tidak menyerap air, tetapi sambungan dan plester tetap menentukan ketahanan dinding</li></ul>`,
         },
         {
           id: 4,
           tag: "inovasi",
-          cat: "💡 Inovasi",
+          cat: "Inovasi",
           date: "20 Feb 2025",
-          emoji: "🚀",
+          mark: "04",
           color: "rgba(76,175,110,0.2)",
-          title: "EcoHouse 2.0: Rumah Plastik dengan Panel Surya Terintegrasi",
+          title: "Gagasan Berikutnya: Panel Surya di Rumah Konsep",
           excerpt:
-            "Visi terbaru EcoHouse menggabungkan dinding plastik daur ulang dengan panel surya fleksibel.",
-          content: `<p>EcoHouse 2.0 mengintegrasikan teknologi energi terbarukan langsung ke dalam struktur bangunan.</p><h3>Target: Zero-Energy Home</h3><ul><li>100% listrik dari panel surya terintegrasi</li><li>70% kebutuhan air dari pengumpulan hujan</li><li>Emisi karbon konstruksi negatif</li></ul>`,
+            "Gagasan pengembangan: menggabungkan dinding plastik daur ulang dengan panel surya. Ini rencana, bukan capaian.",
+          content: `<p>Idenya, atap rumah konsep sekalian menampung panel surya agar kebutuhan listrik dasar bisa dipenuhi dari matahari.</p><h3>Target desain (belum terbukti)</h3><ul><li>Sebagian listrik dari panel surya di atap</li><li>Air hujan ditampung untuk kebutuhan non-minum</li><li>Emisi konstruksi dihitung terbuka, bukan diklaim negatif</li></ul>`,
         },
         {
           id: 5,
           tag: "lingkungan",
-          cat: "🌿 Lingkungan",
+          cat: "Lingkungan",
           date: "14 Feb 2025",
-          emoji: "🌳",
+          mark: "05",
           color: "rgba(139,195,74,0.2)",
           title: "Bank Sampah sebagai Tulang Punggung Ekosistem EcoHouse",
           excerpt:
-            "Tanpa pasokan plastik yang konsisten, EcoHouse tidak bisa beroperasi.",
-          content: `<p>Bank sampah hadir sebagai sistem terorganisir yang mengubah kebiasaan membuang sampah menjadi sesuatu yang bernilai.</p><h3>Sinergi dengan EcoHouse</h3><p>EcoHouse bermitra dengan 47 bank sampah di 12 kota Indonesia. Setiap bulan, lebih dari 80 ton plastik diproses menjadi material bangunan.</p>`,
+            "Tanpa pasokan plastik yang konsisten dan bersih, konsep rumah plastik tidak akan jalan.",
+          content: `<p>Bank sampah hadir sebagai sistem terorganisir yang mengubah kebiasaan membuang sampah menjadi sesuatu yang bernilai.</p><h3>Sinergi dengan EcoHouse</h3><p>Bank sampah bisa menjadi mitra pasokan: warga memilah, bank sampah menimbang dan membayar, lalu plastik yang cocok diteruskan ke pengolah material. EcoHouse belum punya kemitraan seperti itu — ini kebutuhan yang harus dibangun kalau konsepnya mau naik kelas dari bahan belajar.</p>`,
         },
         {
           id: 6,
           tag: "inovasi",
-          cat: "💡 Inovasi",
+          cat: "Inovasi",
           date: "5 Feb 2025",
-          emoji: "🏆",
+          mark: "06",
           color: "rgba(200,181,96,0.2)",
-          title: "EcoHouse Raih Penghargaan Inovasi Hijau ASEAN 2025",
+          title: "Apa yang Perlu Dibuktikan EcoHouse Berikutnya",
           excerpt:
-            "Proyek rumah plastik Indonesia berhasil meraih penghargaan bergengsi di tingkat ASEAN.",
-          content: `<p>EcoHouse Indonesia berhasil meraih Green Innovation Award di ajang ASEAN Sustainable Development Summit 2025.</p><h3>Mengapa EcoHouse Terpilih?</h3><ul><li>Sudah membangun 200+ unit rumah dari plastik daur ulang</li><li>Mengurangi 150 ton plastik dari TPA sejak 2022</li><li>Model bisnis yang dapat direplikasi di negara ASEAN lain</li></ul>`,
+            "EcoHouse masih konsep dan bahan belajar. Ini daftar bukti yang harus ada sebelum berani mengklaim lebih.",
+          content: `<p>Situs ini belum membangun rumah sungguhan dan belum menerima penghargaan apa pun. Menulis sebaliknya akan menyesatkan pembaca.</p><h3>Bukti yang dibutuhkan</h3><ul><li>Hasil uji kekuatan dan keamanan material dari pihak yang kompeten</li><li>Hitungan biaya nyata dari satu prototipe kecil</li><li>Pasokan plastik yang konsisten, misalnya lewat bank sampah</li></ul>`,
         },
       ];
       let currentBlogTag = "all";
@@ -4289,7 +4395,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
           ? posts
               .map(
                 (p) =>
-                  `<div class="blog-card scroll-reveal" onclick="openBlogPost(${p.id})"><div class="blog-thumb" style="background:linear-gradient(135deg,${p.color},rgba(10,26,15,0.3))"><div style="font-size:4rem;position:relative;z-index:1">${p.emoji}</div></div><div class="blog-body"><div class="blog-meta"><span class="blog-cat">${p.cat}</span><span class="blog-date">${p.date}</span></div><h3>${p.title}</h3><p>${p.excerpt}</p><span class="blog-read">Baca Selengkapnya →</span></div></div>`,
+                  `<div class="blog-card scroll-reveal" onclick="openBlogPost(${p.id})"><div class="blog-thumb" style="background:var(--eco-mid)"><div class="blog-mark" aria-hidden="true">${p.mark}</div></div><div class="blog-body"><div class="blog-meta"><span class="blog-cat">${p.cat}</span><span class="blog-date">${p.date}</span></div><h3>${p.title}</h3><p>${p.excerpt}</p><span class="blog-read">Baca selengkapnya →</span></div></div>`,
               )
               .join("")
           : "<div style='color:var(--text-muted);padding:2rem;text-align:center'>Tidak ada artikel ditemukan.</div>";
@@ -4326,7 +4432,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
         const dv = document.getElementById("blogDetailView");
         dv.classList.add("show");
         document.getElementById("blogDetailContent").innerHTML =
-          `<div class="blog-meta" style="margin-bottom:1rem"><span class="blog-cat">${post.cat}</span><span class="blog-date">${post.date}</span></div><h1 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--eco-white);line-height:1.2;margin-bottom:1rem">${post.title}</h1><div style="margin:1.5rem 0;height:200px;border-radius:16px;background:linear-gradient(135deg,${post.color},rgba(10,26,15,0.5));display:flex;align-items:center;justify-content:center;font-size:5rem">${post.emoji}</div><div class="blog-detail-content">${post.content}</div>`;
+          `<div class="blog-meta" style="margin-bottom:1rem"><span class="blog-cat">${post.cat}</span><span class="blog-date">${post.date}</span></div><h1 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--eco-white);line-height:1.2;margin-bottom:1rem">${post.title}</h1><div style="margin:1.5rem 0;height:200px;border-radius:16px;background:var(--eco-mid);display:flex;align-items:center;justify-content:center"><span class="blog-mark">${post.mark}</span></div><div class="blog-detail-content">${post.content}</div>`;
         window.scrollTo(0, 0);
       }
       function closeBlogDetail() {
@@ -4336,7 +4442,7 @@ Indonesia menghasilkan 3,2 juta ton sampah plastik per tahun...</textarea
       }
 
       // INIT
-      addActivity("Website EcoHouse dimuat dengan Firebase ✅");
+      addActivity("Situs EcoHouse dimuat dengan Firebase.");
       renderBlog(blogPosts);
       setTimeout(() => {
         document.querySelectorAll(".material-fill").forEach((el) => {
